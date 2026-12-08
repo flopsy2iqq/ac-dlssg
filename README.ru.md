@@ -8,6 +8,8 @@
 
 Генерация кадров NVIDIA DLSS Frame Generation (DLSS-G 2X, 3X и 4X) для **Assetto Corsa** с **Custom Shaders Patch**.
 
+[![NVIDIA RTX: ac-dlssg](https://img.shields.io/badge/NVIDIA_RTX-ac--dlssg-76B900?style=for-the-badge&logo=nvidia&logoColor=white)](#nvidia-или-amd) [![AMD Radeon: ac-fsrfg](https://img.shields.io/badge/AMD_Radeon-ac--fsrfg_%28форк%29-ED1C24?style=for-the-badge&logo=amd&logoColor=white)](https://github.com/ghostnappa2345-dot/ac-fsrfg)
+
 </div>
 
 **Версия 1.3.0, генерация кадров в игре работает.** На тестовом ПК FPS вырос вдвое, без гостинга и мыла. Картинки в разделе [Скриншоты](#скриншоты).
@@ -18,6 +20,22 @@ Assetto Corsa рисует через DirectX 11. DLSS Frame Generation рабо
 - Каждый готовый кадр выводится через цепочку обмена DirectX 12, созданную через Streamline, и DLSS-G вставляет сгенерированный кадр между каждыми двумя настоящими.
 - Глубину и векторы движения мост берёт из DLSS-апскейла, который CSP и так выполняет.
 - Камеру передаёт маленькое Lua-приложение для CSP, которое ставит установщик.
+
+## NVIDIA или AMD?
+
+<div align="center">
+
+| | NVIDIA GeForce RTX 20, 30, 40, 50 | AMD Radeon RX 6000 и новее |
+|:--|:--:|:--:|
+| **Мод** | **ac-dlssg**, этот репозиторий | **[ac-fsrfg](https://github.com/ghostnappa2345-dot/ac-fsrfg)**, форк от [ghostnappa2345-dot](https://github.com/ghostnappa2345-dot) |
+| **Генерация кадров** | NVIDIA DLSS Frame Generation: 2X, 3X, 4X | AMD FSR frame generation: 2X<br>Intel XeSS frame generation: до 4X (экспериментально) |
+| **Ещё нужно** | CSP с DLSS | CSP с DLSS через OptiScaler |
+| **Скачать** | [релизы ac-dlssg](https://github.com/flopsy2iqq/ac-dlssg/releases/latest) | [релизы ac-fsrfg](https://github.com/ghostnappa2345-dot/ac-fsrfg/releases/latest) |
+| **Видео** | [установка и тест от 4Tash](https://www.youtube.com/watch?v=dXHG9-oGhWk) | [AC FSR FG 0.2.3 от Ghost Nappa Mods](https://youtu.be/GdTu9Mu0TyU) |
+
+</div>
+
+ac-fsrfg переносит мост этого мода на генерацию кадров AMD FidelityFX. Это отдельный проект: его ведёт и поддерживает автор форка, вопросы по нему задавайте в [его репозитории](https://github.com/ghostnappa2345-dot/ac-fsrfg).
 
 ## Видео
 
@@ -81,6 +99,7 @@ DLSS-G 2X в Assetto Corsa с CSP:
   - RTX 30, в том числе ноутбучные вроде 3050 Ti, требует сторонний [dlssg_for_sm86](https://github.com/sdli1995/dlssg_for_sm86). RTX 2050 тоже: несмотря на название, это чип Ampere (GA107, SM86), как у серии RTX 30, и тестер запускал на ноутбуке с RTX 2050 режимы 2X, 3X и 4X на этой версии. Ставить dlssg_for_sm86 руками не нужно: на этих картах установщик сам скачивает закреплённую версию 0.3.5 из репозитория автора, проверяет её хеши и кладёт рядом с `acs.exe`. См. [Про dlssg_for_sm86](#про-dlssg_for_sm86). Нужен драйвер NVIDIA R580 или новее.
   - RTX 20 (2060, 2070 и 2080 с моделями Super и Ti, ноутбучные, TITAN RTX и Quadro RTX) тоже требует dlssg_for_sm86, который работает на RTX 20 начиная с версии 0.3.1: установщик ставит его туда так же, как на RTX 30. Тестер подтвердил 2X, 3X и 4X на RTX 2070 SUPER. См. [RTX 20](#rtx-20).
   - GTX 16 (GTX 1630, 1650 и 1660 с моделями Super и Ti), MX и T-серия не поддерживаются: у этих чипов Turing нет тензорных ядер и нет DLSS.
+  - Видеокарты AMD Radeon не умеют DLSS: для них есть форк [ac-fsrfg](#nvidia-или-amd).
 - **Windows 10 2004+ или Windows 11.** Аппаратное планирование GPU должно быть включено: Параметры > Система > Дисплей > Графика > Изменить стандартные параметры графики.
 - **Ноутбук:** там же, в настройках графики, поставьте `acs.exe` в «Высокая производительность», чтобы игра шла на NVIDIA.
 - **Интернет при первой установке.** Установщик скачивает NVIDIA Streamline 2.14.1 (около 276 МБ) с GitHub NVIDIA и проверяет хеш и подписи NVIDIA, на RTX 30, RTX 2050 или RTX 20 ещё dlssg_for_sm86 (около 30 МБ), а на ПК только с RTX 40 ещё MFG-Unlocker (около 3 МБ). При обновлении он их заново не скачивает, пока установленные файлы целы. Ни файлов NVIDIA, ни dlssg_for_sm86, ни MFG-Unlocker в проекте нет.

@@ -8,6 +8,8 @@
 
 NVIDIA DLSS Frame Generation (DLSS-G 2X, 3X and 4X) for **Assetto Corsa** with **Custom Shaders Patch**.
 
+[![NVIDIA RTX: ac-dlssg](https://img.shields.io/badge/NVIDIA_RTX-ac--dlssg-76B900?style=for-the-badge&logo=nvidia&logoColor=white)](#nvidia-or-amd) [![AMD Radeon: ac-fsrfg](https://img.shields.io/badge/AMD_Radeon-ac--fsrfg_%28fork%29-ED1C24?style=for-the-badge&logo=amd&logoColor=white)](https://github.com/ghostnappa2345-dot/ac-fsrfg)
+
 </div>
 
 **Version 1.3.0. Frame generation works in game.** On the test PC the frame rate doubles with no ghosting and no blur. The pictures are in [Screenshots](#screenshots).
@@ -18,6 +20,22 @@ Assetto Corsa renders with DirectX 11. DLSS Frame Generation runs only on Direct
 - Each finished frame is presented through a DirectX 12 swap chain created with Streamline, and DLSS-G inserts a generated frame between every two real ones.
 - Depth and motion vectors come from the DLSS upscaling pass that CSP already runs.
 - The camera comes from a small CSP Lua app that the installer adds.
+
+## NVIDIA or AMD?
+
+<div align="center">
+
+| | NVIDIA GeForce RTX 20, 30, 40, 50 | AMD Radeon RX 6000 and newer |
+|:--|:--:|:--:|
+| **Mod** | **ac-dlssg**, this repository | **[ac-fsrfg](https://github.com/ghostnappa2345-dot/ac-fsrfg)**, a fork by [ghostnappa2345-dot](https://github.com/ghostnappa2345-dot) |
+| **Frame generation** | NVIDIA DLSS Frame Generation: 2X, 3X, 4X | AMD FSR frame generation: 2X<br>Intel XeSS frame generation: up to 4X (experimental) |
+| **Also needs** | CSP with DLSS | CSP with DLSS through OptiScaler |
+| **Download** | [ac-dlssg releases](https://github.com/flopsy2iqq/ac-dlssg/releases/latest) | [ac-fsrfg releases](https://github.com/ghostnappa2345-dot/ac-fsrfg/releases/latest) |
+| **Video** | [Tutorial and test by 4Tash](https://www.youtube.com/watch?v=dXHG9-oGhWk) | [AC FSR FG 0.2.3 by Ghost Nappa Mods](https://youtu.be/GdTu9Mu0TyU) |
+
+</div>
+
+ac-fsrfg ports this mod's bridge to AMD's FidelityFX frame generation. It is a separate project: its author maintains it and answers questions about it in [its repository](https://github.com/ghostnappa2345-dot/ac-fsrfg).
 
 ## Video
 
@@ -81,6 +99,7 @@ On a 4 GB card the video memory is tight. The bridge adapts to it by itself (`fg
   - RTX 30, including laptop GPUs such as the RTX 3050 Ti, needs the third-party [dlssg_for_sm86](https://github.com/sdli1995/dlssg_for_sm86). So does the RTX 2050: despite its name it is an Ampere chip (GA107, SM86) like the RTX 30 series, and a tester ran 2X, 3X and 4X on an RTX 2050 laptop with this release. You do not install dlssg_for_sm86 yourself: on these GPUs the installer downloads the pinned release 0.3.5 from the author's repository, checks its hashes and puts it next to `acs.exe`. See [RTX 30 and dlssg_for_sm86](#rtx-30-and-dlssg_for_sm86). It needs NVIDIA driver R580 or newer.
   - RTX 20 (the 2060, 2070 and 2080 with their Super and Ti models, laptop GPUs, TITAN RTX and Quadro RTX) needs dlssg_for_sm86 too, which runs on RTX 20 since its release 0.3.1: the installer puts it there just as on RTX 30. A tester confirmed 2X, 3X and 4X on an RTX 2070 SUPER. See [RTX 20](#rtx-20).
   - GTX 16 cards (GTX 1630, 1650 and 1660 with their Super and Ti models), MX and T-series GPUs are not supported: these Turing chips have no tensor cores and no DLSS.
+  - AMD Radeon GPUs cannot run DLSS: for them there is the fork [ac-fsrfg](#nvidia-or-amd).
 - **Windows 10 version 2004 or newer, or Windows 11.** Hardware-accelerated GPU scheduling must be on: Settings > System > Display > Graphics > Change default graphics settings.
 - **Laptops:** set `acs.exe` to "High performance" in the same Graphics settings, so the game runs on the NVIDIA GPU.
 - **Internet on the first install.** The installer downloads NVIDIA Streamline 2.14.1 (about 276 MB) from NVIDIA's GitHub release and checks its hash and NVIDIA's signatures, on an RTX 30, RTX 2050 or RTX 20 also dlssg_for_sm86 (about 30 MB), and on a PC with RTX 40 GPUs only MFG-Unlocker (about 3 MB). An update does not download them again while the installed copies are intact. This project never ships NVIDIA files, dlssg_for_sm86 or MFG-Unlocker.
