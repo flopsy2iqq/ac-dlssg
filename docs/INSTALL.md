@@ -15,7 +15,7 @@ It takes about 5 minutes.
 ## Install
 
 1. **Close the game.**
-2. **Download** `ac-dlssg-1.3.0.zip` from the [latest release](https://github.com/flopsy2iqq/ac-dlssg/releases/latest).
+2. **Download** `ac-dlssg-1.3.1.zip` from the [latest release](https://github.com/flopsy2iqq/ac-dlssg/releases/latest).
 3. **Unpack it.** Right-click the zip and choose **Extract All**.
 4. **Double-click `install.bat`.**
    - A window opens with the game folder the installer found selected: check it and click **Select folder** (or choose the folder with `acs.exe`). **Cancel** stops without changing anything.
@@ -43,7 +43,7 @@ It takes about 5 minutes.
 - **Ghosting at night or behind lights:** set CSP's DLSS preset to **M** (Content Manager: Settings, Custom Shaders Patch, ADJUSTMENTS, Upscaling, DLSS preset). The tested setup uses M.
 - **The window says "NVIDIA Smooth Motion ... is active"** (RTX 40 and RTX 50): the NVIDIA driver's own frame generation took over the game, even if the NVIDIA App shows it off. Run `install.bat` again and click **Yes** when Windows asks: it turns Smooth Motion off for Assetto Corsa. Then restart the game. By hand: in [NVIDIA Profile Inspector](https://github.com/Orbmu2k/nvidiaProfileInspector), choose the profile **Assetto Corsa**, set **Smooth Motion - Enabled APIs** (`0xB0CC0875`) to **5**, click **Apply changes** and restart the game. If it then says "is still on for AC, though the profile ... keeps DX11 out", set the same in the global profile (**_GLOBAL_DRIVER_PROFILE**, the "Base Profile"); if it says "acs.exe gets another game's NVIDIA profile", set it in the profile it names. See the README for details.
 - **"download of ... failed" or "remote server error" while installing:** a download from GitHub failed. Open the address the message names in a web browser, put the file it saves (the message names it) next to `install.bat` and double-click `install.bat` again. The file is checked like a download.
-- **Triple screens** are experimental: see the README's section "Triple screens (experimental)" for the `triple_fg=1` switch (flat screens only).
+- **Triple screens** are experimental: see the README's section "Triple screens (experimental)" for the `triple_fg=1` switch (flat screens, or side screens turned by the same angle).
 - **VR** is not supported and not planned: ac-dlssg switches itself off in VR. Use SteamVR Motion Smoothing, Meta ASW or your OpenXR runtime's reprojection instead.
 - **Neural rendering:** CSP's built-in Neural Rendering works together with ac-dlssg. The ReShade add-ons DLSS 5 Bridge and RenoDX DLSS5 cannot run together with ac-dlssg yet: use CSP's built-in Neural Rendering instead, or remove the add-on (or untick it in ReShade's Add-ons tab) for frame generation.
 - **Streamline warnings** in the logs, such as `Invalid backbuffer resource extent` once at start or `Out of order frame` after frame generation switches off, are harmless.
@@ -65,3 +65,9 @@ Download the new zip, unpack it and double-click its `install.bat`, as above. It
 Your settings and logs stay in `ac-dlssg`. After the uninstall you can simply delete the `ac-dlssg` folder.
 
 Still on version 1.0.0? It has no `uninstall.bat` in `ac-dlssg`: double-click `tools\uninstall.bat` in its unpacked folder, or install this version first.
+
+## Support
+
+ac-dlssg is free. If it helped, you can [buy the author a coffee on Ko-fi](https://ko-fi.com/flopsy2iq) or [join on Patreon](https://www.patreon.com/c/flopsy2iq). It is optional.
+
+[![Support on Ko-fi](https://img.shields.io/badge/Support-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/flopsy2iq) [![Support on Patreon](https://img.shields.io/badge/Patreon-FF424D?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/c/flopsy2iq)

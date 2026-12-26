@@ -152,7 +152,7 @@ local function fill()
   -- camera describes the whole frame: its vertical FOV from the layout
   -- (triple.compute) and FLAG_FLAT; any other layout gets FLAG_LAYOUT, which
   -- keeps frame generation off. Side screens turned by the same angle also get
-  -- FLAG_ANGLED and the middle screen's FOV, for the test of triple_fg=2. The
+  -- FLAG_ANGLED and the middle screen's FOV, and frame generation runs. The
   -- single view stays as it is.
   local tripleFlags = 0
   if simHas.isTripleMode and sim.isTripleMode then
@@ -1348,8 +1348,7 @@ function script.windowMain(dt)
   -- The video memory guard's note: tight (on anyway), or not enough (off).
   if texts.vramNote ~= '' then wrappedText(texts.vramNote, COLOR_WARN) end
   if s.vsyncNote ~= 0 then noteCard(cards.vsync, nil, TEXT_VSYNC, C.muted) else cards.vsync.alpha = 0 end
-  if s.tripleFg == 2 then noteCard(cards.tripleFg, nil, 'Test: frame generation on angled triple screens.', C.muted)
-  elseif s.tripleFg ~= 0 then noteCard(cards.tripleFg, nil, 'Experimental: triple-screen frame generation (flat screens only).', C.muted) else cards.tripleFg.alpha = 0 end
+  if s.tripleFg ~= 0 then noteCard(cards.tripleFg, nil, 'Experimental: triple-screen frame generation.', C.muted) else cards.tripleFg.alpha = 0 end
   if s.driverWarning ~= 0 then noteCard(cards.driver, nil, texts.warning, s.driverWarning == DRIVER_NOTE and C.muted or COLOR_WARN) else cards.driver.alpha = 0 end
 
   saveButton(now)
@@ -1462,8 +1461,9 @@ end
 
 triple.MAX_LINES = 40
 triple.TOLERANCE = 1e-3
--- Of the frame's width. CSP rounds the screens' shares to 0.333, 0.334 and
--- 0.333, and bezel correction leaves gaps of about a centimetre.
+-- How far a layout may be off, as a share of the frame's width or a screen's
+-- height. People measure their screens by hand: the shares then read 0.333,
+-- 0.334 and 0.333, and bezel correction leaves gaps of about a centimetre.
 triple.LOOSE = 0.02
 triple.why = 'the layout is not read yet'
 
@@ -1497,7 +1497,7 @@ triple.compute = function ()
   end
   local tol = triple.TOLERANCE
   local loose = triple.LOOSE
-  local z = s0.left.y
+  local z = s1.left.y -- the middle screen: a steep side screen's outer edge can lie beside the driver
   local width = s2.right.x - s0.left.x
   if not (z > tol and width > tol and s0.height > tol) then
     triple.why = 'no screen in front of the camera'
@@ -1506,10 +1506,10 @@ triple.compute = function ()
   for _, s in ipairs({ s0, s1, s2 }) do
     if math.abs(s.left.y - z) > tol or math.abs(s.right.y - z) > tol then
       triple.why = 'angled screens'
-      triple.computeAngled(s0, s1, s2, tol)
+      triple.computeAngled(s0, s1, s2, tol, loose, width)
       return
     end
-    if math.abs(s.height - s0.height) > tol * s0.height then
+    if math.abs(s.height - s0.height) > loose * s0.height then
       triple.why = 'screens of different heights'
       return
     end
@@ -1533,17 +1533,19 @@ end
 
 -- Side screens turned towards the driver by the same angle, beside a middle
 -- screen that faces the camera, all of one height: no camera describes this
--- frame, but the middle screen's describes its own third exactly. With
--- triple_fg=2 (a test) the bridge gives it to DLSS-G for the whole frame.
-triple.computeAngled = function (s0, s1, s2, tol)
+-- frame, but the middle screen's describes its own third exactly, and the
+-- motion vectors are right everywhere. The bridge gives that camera to DLSS-G
+-- for the whole frame (GitHub issue 14: no artifacts at 35 degrees).
+triple.computeAngled = function (s0, s1, s2, tol, loose, width)
   local z = s1.left.y
-  if not (z > tol) or math.abs(s1.right.y - z) > tol then return end
+  local near = loose * width
+  if not (z > tol) or math.abs(s1.right.y - z) > near then return end
   for _, s in ipairs({ s1, s2 }) do
-    if math.abs(s.height - s0.height) > tol * s0.height then return end
+    if math.abs(s.height - s0.height) > loose * s0.height then return end
   end
-  local mirrored = math.abs(s0.left.x + s2.right.x) <= tol and math.abs(s0.left.y - s2.right.y) <= tol
-    and math.abs(s0.right.x + s2.left.x) <= tol and math.abs(s0.right.y - s2.left.y) <= tol
-    and math.abs(s1.left.x + s1.right.x) <= tol
+  local mirrored = math.abs(s0.left.x + s2.right.x) <= near and math.abs(s0.left.y - s2.right.y) <= near
+    and math.abs(s0.right.x + s2.left.x) <= near and math.abs(s0.right.y - s2.left.y) <= near
+    and math.abs(s1.left.x + s1.right.x) <= near
   if not mirrored then return end
   triple.angled = true
   triple.fovVDeg = math.deg(2 * math.atan((s1.height / 2) / z))
@@ -1558,7 +1560,7 @@ triple.noteFov = function (choice, cameraFov, written)
       .. " writing the layout's", cameraFov, written)
   elseif choice == 'angled' then
     text = string.format("the triple view of angled, symmetric screens: CSP's camera FOV %.2f, the middle screen's"
-      .. " %.2f; writing the middle screen's (used only with triple_fg=2)", cameraFov, written)
+      .. " %.2f; writing the middle screen's", cameraFov, written)
   elseif choice == 'layout' then
     text = string.format("the triple view of a layout that no single camera describes (%s): CSP's camera FOV"
       .. " %.2f; writing it, and frame generation stays off", tostring(triple.why), cameraFov)

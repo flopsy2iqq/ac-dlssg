@@ -703,11 +703,8 @@ bool D3D12Presenter::Impl::Init(D3D12Presenter& self, const PresenterCreateInfo&
     }
     if (env.triple_fg)
         LOGI("triple-fg: on ([experimental] triple_fg=1 and video.ini [CAMERA] MODE=TRIPLE): frame generation runs in "
-             "the single view and in the triple view of flat, symmetric screens; an angled or asymmetric layout keeps it "
-             "off (experimental)");
-    if (env.triple_angled)
-        LOGI("triple-fg: triple_fg=2 (a test): also in the triple view of angled, symmetric screens, with the middle "
-             "screen's camera for the whole frame");
+             "the single view and in the triple view of symmetric screens, flat or with side screens turned by one "
+             "angle; any other layout keeps it off (experimental)");
     if (!CreateSharedTexture(width, height, err)) return false;
     if (!FetchBuffers(self, err)) return false;
     for (UINT i = 0; i < kBuffers; ++i) {
@@ -939,7 +936,7 @@ void D3D12Presenter::Impl::PublishStatus() {
         s.rtx30 = PanelSpoofGpu(spoof_gpu);
         s.rtx40 = rtx40 ? 1u : 0u;
         s.mfgUnlockerLoaded = env.mfg_loaded ? 1u : 0u;
-        s.tripleFg = env.triple_angled ? 2u : env.triple_fg ? 1u : 0u;
+        s.tripleFg = env.triple_fg ? 1u : 0u;
         s.vsyncNote = vsync_note ? 1u : 0u;
         s.cameraFlipHandedness = config.camera_flip_handedness ? 1u : 0u;
         s.cameraNegateSide = config.camera_negate_side ? 1u : 0u;
@@ -1006,7 +1003,6 @@ D3D12Presenter::Impl::FrameDecision D3D12Presenter::Impl::Decide(const FrameCapt
     FgGateInputs g;
     g.tripleDiag = env.triple_diag;
     g.tripleFg = env.triple_fg;
-    g.tripleAngled = env.triple_angled;
     g.userOn = fg_user_on;
     g.userSource = user_source;
     g.supported = fg_supported;
@@ -1036,9 +1032,8 @@ D3D12Presenter::Impl::FrameDecision D3D12Presenter::Impl::Decide(const FrameCapt
         if (view != triple_view_logged) {
             triple_view_logged = view;
             const char* what = (view & kCamTripleFlat)     ? "the triple view of flat, symmetric screens: one camera for the whole frame"
-                               : (view & kCamTripleAngled) && env.triple_angled
-                                   ? "the triple view of angled, symmetric screens: the middle screen's camera for the whole frame (a test)"
-                               : (view & kCamTripleLayout) ? "the triple view of an angled or asymmetric layout: frame generation stays off"
+                               : (view & kCamTripleAngled) ? "the triple view of angled, symmetric screens: the middle screen's camera for the whole frame"
+                               : (view & kCamTripleLayout) ? "the triple view of an asymmetric layout: frame generation stays off"
                                : (view & kCamTriple)       ? "a single view (the whole window is one view)"
                                                            : "no triple-screen view";
             LOGI("triple-fg: the camera shows %s (vertical FOV %.2f)", what, cap.camera.fovVDeg);

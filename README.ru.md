@@ -2,7 +2,7 @@
 
 <img src="docs/logo/ac-dlssg-banner.png" alt="ac-dlssg: генерация кадров DLSS для Assetto Corsa" width="100%">
 
-[![English](https://img.shields.io/badge/English-1F1F24?style=for-the-badge)](README.md) [![Русский](https://img.shields.io/badge/Русский-1F1F24?style=for-the-badge)](README.ru.md) [![Установка](https://img.shields.io/badge/Установка-E10600?style=for-the-badge&logo=windows&logoColor=white)](docs/INSTALL.ru.md) [![Nexus Mods](https://img.shields.io/badge/Nexus_Mods-D98F40?style=for-the-badge)](https://www.nexusmods.com/assettocorsa/mods/124) [![OverTake](https://img.shields.io/badge/OverTake-7B2FBE?style=for-the-badge)](https://www.overtake.gg/downloads/ac-dlssg-dlss-frame-generation-for-assetto-corsa-csp.87821/) [![Поддержать на Ko-fi](https://img.shields.io/badge/Поддержать-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/flopsy2iq)
+[![English](https://img.shields.io/badge/English-1F1F24?style=for-the-badge)](README.md) [![Русский](https://img.shields.io/badge/Русский-1F1F24?style=for-the-badge)](README.ru.md) [![Установка](https://img.shields.io/badge/Установка-E10600?style=for-the-badge&logo=windows&logoColor=white)](docs/INSTALL.ru.md) [![Nexus Mods](https://img.shields.io/badge/Nexus_Mods-D98F40?style=for-the-badge)](https://www.nexusmods.com/assettocorsa/mods/124) [![OverTake](https://img.shields.io/badge/OverTake-7B2FBE?style=for-the-badge)](https://www.overtake.gg/downloads/ac-dlssg-dlss-frame-generation-for-assetto-corsa-csp.87821/) [![Поддержать на Ko-fi](https://img.shields.io/badge/Поддержать-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/flopsy2iq) [![Поддержать на Patreon](https://img.shields.io/badge/Patreon-FF424D?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/c/flopsy2iq)
 
 [![Release](https://img.shields.io/github/v/release/flopsy2iqq/ac-dlssg?color=E10600)](https://github.com/flopsy2iqq/ac-dlssg/releases/latest) [![Downloads](https://img.shields.io/github/downloads/flopsy2iqq/ac-dlssg/total?color=E10600)](https://github.com/flopsy2iqq/ac-dlssg/releases) [![Build](https://github.com/flopsy2iqq/ac-dlssg/actions/workflows/build.yml/badge.svg)](https://github.com/flopsy2iqq/ac-dlssg/actions/workflows/build.yml) ![NVIDIA RTX 20 | 30 | 40 | 50](https://img.shields.io/badge/NVIDIA-RTX%2020%20%7C%2030%20%7C%2040%20%7C%2050-76B900?logo=nvidia&logoColor=white) [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
@@ -12,7 +12,7 @@
 
 </div>
 
-**Версия 1.3.0, генерация кадров в игре работает.** На тестовом ПК FPS вырос вдвое, без гостинга и мыла. Картинки в разделе [Скриншоты](#скриншоты).
+**Версия 1.3.1, генерация кадров в игре работает.** На тестовом ПК FPS вырос вдвое, без гостинга и мыла. Картинки в разделе [Скриншоты](#скриншоты).
 
 Assetto Corsa рисует через DirectX 11. DLSS Frame Generation работает только в DirectX 12 и Vulkan, через NVIDIA Streamline. ac-dlssg соединяет одно с другим:
 
@@ -177,14 +177,14 @@ NVIDIA Smooth Motion это собственная генерация кадро
 - 3X и 4X работают только там, где их позволяют видеокарта и драйвер (RTX 50, RTX 40 через MFG-Unlocker, или RTX 30 и RTX 20 через dlssg_for_sm86); в остальных случаях мост использует 2X и пишет об этом в окне.
 - MFG-Unlocker на RTX 40 автор ac-dlssg не проверял, у него нет карты RTX 40; напишите, как он у вас работает.
 - Окна приложений CSP и интерфейс на экране при быстром движении могут давать мелкие артефакты. Буфер без интерфейса запланирован.
-- Не поддерживаются: VR (мост сам выключается), тройные мониторы (экспериментально, только ровные экраны, см. [Тройные мониторы (экспериментально)](#тройные-мониторы-экспериментально)), HDR, MSAA, `EXCLUSIVE_FULLSCREEN=1`, `OLD_SWAPCHAIN=1`, вывод с чёрными полосами.
+- Не поддерживаются: VR (мост сам выключается), тройные мониторы (экспериментально, включаются переключателем, см. [Тройные мониторы (экспериментально)](#тройные-мониторы-экспериментально)), HDR, MSAA, `EXCLUSIVE_FULLSCREEN=1`, `OLD_SWAPCHAIN=1`, вывод с чёрными полосами.
 - Другие апскейлеры CSP (FSR, XeSS) не дают данных, которые нужны генерации кадров.
 
 <a id="тройные-мониторы-нужна-помощь"></a>
 
 ## Тройные мониторы (экспериментально)
 
-В режиме тройных мониторов Assetto Corsa CSP рисует все три экрана в одном кадре, одним вызовом DLSS. Если три экрана стоят ровно и симметрично (без повёрнутых боковых), весь этот кадр описывает одна камера, и генерация кадров может работать с ним как с одним экраном. В 1.3.0 это включается переключателем. Добавьте в конец `<game>\ac-dlssg\ac-dlssg.ini` две строки:
+В режиме тройных мониторов Assetto Corsa CSP рисует все три экрана в одном кадре, одним вызовом DLSS. Генерация кадров может работать с этим кадром как с одним экраном, это включается переключателем. Подходят ровно стоящие экраны, а начиная с 1.3.1 и боковые экраны, повёрнутые к вам на одинаковый угол. Добавьте в конец `<game>\ac-dlssg\ac-dlssg.ini` две строки:
 
 ```ini
 [experimental]
@@ -192,8 +192,10 @@ triple_fg=1
 ```
 
 - DLSS в CSP требует Extra FX, а он в тройном режиме по умолчанию выключен: в Content Manager откройте Настройки, Custom Shaders Patch, EXTRA FX, включите его и включите "Allow in triple or other multi-view modes".
-- В виде из кокпита приложение CSP берёт камеру из раскладки тройных экранов CSP; в виде от третьего лица всё окно один вид и работает как один экран. С повёрнутыми или несимметричными боковыми экранами генерация кадров выключена, и окно пишет "triple screens: frame generation works only with flat, symmetric screens for now (angled side screens are not supported)".
-- Окно пишет "Experimental: triple-screen frame generation (flat screens only)." Это новое: пожалуйста, напишите, как оно работает, в [issue на GitHub](https://github.com/flopsy2iqq/ac-dlssg/issues), с разрешением мониторов и zip от `<game>\ac-dlssg\collect-logs.bat`.
+- В виде из кокпита приложение CSP берёт камеру из раскладки тройных экранов CSP; в виде от третьего лица всё окно один вид и работает как один экран.
+- **Повёрнутые боковые экраны:** камера среднего экрана берётся для всего кадра, поэтому на боковых возможны артефакты. Тестер с тремя экранами 1440p под 35 градусов и RTX 5080 их не увидел ни в 2X, ни в 3X, ни в 4X ([issue 14](https://github.com/flopsy2iqq/ac-dlssg/issues/14)).
+- **Несимметричная раскладка** (боковые экраны разного размера или под разными углами): генерация кадров выключена, и окно пишет "triple screens: frame generation needs symmetric side screens (the same size, turned by the same angle)". Небольшие расхождения из-за измерений вручную не мешают.
+- Окно пишет "Experimental: triple-screen frame generation." Пожалуйста, напишите, как оно работает, в [issue на GitHub](https://github.com/flopsy2iqq/ac-dlssg/issues), с разрешением мониторов и zip от `<game>\ac-dlssg\collect-logs.bat`.
 
 Без переключателя тройной режим, как и раньше, выключен, а окно называет переключатель.
 
@@ -289,12 +291,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\make-test-package.ps1
 Каждый архив релиза собирает GitHub Actions из этого репозитория, а у архива и `ac-dlssg.dll` есть аттестация сборки. В описании релиза указан SHA-256 обоих файлов. Проверить скачанный файл через GitHub CLI:
 
 ```
-gh attestation verify ac-dlssg-1.3.0.zip --repo flopsy2iqq/ac-dlssg
+gh attestation verify ac-dlssg-1.3.1.zip --repo flopsy2iqq/ac-dlssg
 ```
 
 ## Поддержать автора
 
-ac-dlssg бесплатный, и все функции останутся бесплатными. Если хотите сказать спасибо, можно [угостить автора кофе на Ko-fi](https://ko-fi.com/flopsy2iq). Это по желанию.
+ac-dlssg бесплатный, и все функции останутся бесплатными. Если хотите сказать спасибо, можно [угостить автора кофе на Ko-fi](https://ko-fi.com/flopsy2iq) или [подписаться на Patreon](https://www.patreon.com/c/flopsy2iq). Это по желанию.
 
 ## Лицензия
 

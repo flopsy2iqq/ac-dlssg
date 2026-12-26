@@ -331,8 +331,7 @@ void Run(BootstrapState* s) {
          c.tag_without_fg ? 1 : 0,
          c.fg_vram_headroom_auto ? "auto" : std::to_string(c.fg_vram_headroom_mib).c_str(),
          c.spoof_load_any ? 1 : 0, c.fg_multiplier, c.mfg_unlocker ? 1 : 0);
-    LOGI("config: [debug] triple_diag=%d [experimental] triple_fg=%d", c.triple_diag ? 1 : 0,
-         c.triple_angled ? 2 : c.triple_fg ? 1 : 0);
+    LOGI("config: [debug] triple_diag=%d [experimental] triple_fg=%d", c.triple_diag ? 1 : 0, c.triple_fg ? 1 : 0);
     for (const auto& w : c.warnings) LOGW("config: %s", w.c_str());
 
     const PredictedAdapter renderAdapter = PredictRenderAdapter(LogAdapters());
@@ -353,8 +352,8 @@ void Run(BootstrapState* s) {
                  "while the diagnostics run");
         } else if (TripleFgActive(c.triple_fg, c.triple_diag, s->compat.camera_mode)) {
             LOGI("triple-fg: [experimental] triple_fg=1 in triple-screen mode: if the bridge proxies the game's swap "
-                 "chain, frame generation runs in the single view and in the triple view of flat, symmetric "
-                 "screens (experimental)");
+                 "chain, frame generation runs in the single view and in the triple view of symmetric screens "
+                 "(experimental)");
         } else {
             LOGI("triple-fg: [experimental] triple_fg=1, but video.ini [CAMERA] MODE is %s, not TRIPLE: nothing to do",
                  s->compat.camera_mode ? s->compat.camera_mode->c_str() : "unset");

@@ -15,7 +15,7 @@
 ## Установка
 
 1. **Закройте игру.**
-2. **Скачайте** `ac-dlssg-1.3.0.zip` из [последнего релиза](https://github.com/flopsy2iqq/ac-dlssg/releases/latest).
+2. **Скачайте** `ac-dlssg-1.3.1.zip` из [последнего релиза](https://github.com/flopsy2iqq/ac-dlssg/releases/latest).
 3. **Распакуйте.** Правой кнопкой по архиву, **Извлечь всё**.
 4. **Дважды щёлкните `install.bat`.**
    - Откроется окно, в котором выбрана найденная папка игры: проверьте её и нажмите **Выбор папки** (или выберите папку с `acs.exe`). **Отмена** останавливает установку, ничего не меняя.
@@ -43,7 +43,7 @@
 - **Шлейф ночью или за фарами:** поставьте в CSP пресет DLSS **M** (Content Manager: Настройки, Custom Shaders Patch, ADJUSTMENTS, Upscaling, DLSS preset). На тестовом ПК стоит M.
 - **В окне "NVIDIA Smooth Motion ... is active"** (RTX 40 и RTX 50): игру захватила собственная генерация кадров драйвера NVIDIA, даже если приложение NVIDIA показывает её выключенной. Запустите `install.bat` ещё раз и нажмите **Да**, когда Windows спросит: он выключит Smooth Motion для Assetto Corsa. Затем перезапустите игру. Вручную: в [NVIDIA Profile Inspector](https://github.com/Orbmu2k/nvidiaProfileInspector) выберите профиль **Assetto Corsa**, поставьте **Smooth Motion - Enabled APIs** (`0xB0CC0875`) в **5**, нажмите **Apply changes** и перезапустите игру. Если потом окно пишет "is still on for AC, though the profile ... keeps DX11 out", поставьте то же значение в глобальном профиле (**_GLOBAL_DRIVER_PROFILE**, он же "Base Profile"); если пишет "acs.exe gets another game's NVIDIA profile", поставьте его в профиле, который окно называет. Подробнее в README.
 - **При установке «download of ... failed» или «remote server error»:** не удалась загрузка с GitHub. Откройте в браузере адрес из сообщения, положите сохранённый файл (его имя есть в сообщении) рядом с `install.bat` и снова дважды щёлкните `install.bat`. Файл проверяется так же, как загрузка.
-- **Тройные мониторы** работают экспериментально: переключатель `triple_fg=1` (только ровные экраны) описан в разделе README «Тройные мониторы (экспериментально)».
+- **Тройные мониторы** работают экспериментально: переключатель `triple_fg=1` (ровные экраны или боковые, повёрнутые на одинаковый угол) описан в разделе README «Тройные мониторы (экспериментально)».
 - **VR** не поддерживается и не планируется: в VR ac-dlssg сам выключается. Вместо него используйте SteamVR Motion Smoothing, Meta ASW или перепроекцию вашего рантайма OpenXR.
 - **Нейронный рендеринг:** встроенный в CSP Neural Rendering работает вместе с ac-dlssg. Аддоны ReShade DLSS 5 Bridge и RenoDX DLSS5 пока не могут работать вместе с ac-dlssg: используйте вместо них встроенный в CSP Neural Rendering или уберите аддон (или снимите его галочку на вкладке Add-ons в ReShade), чтобы работала генерация кадров.
 - **Предупреждения Streamline** в логах, например `Invalid backbuffer resource extent` один раз при запуске или `Out of order frame` после выключения генерации, безвредны.
@@ -65,3 +65,9 @@
 Настройки и логи остаются в `ac-dlssg`. После удаления папку `ac-dlssg` можно просто удалить.
 
 У вас ещё версия 1.0.0? В её `ac-dlssg` нет `uninstall.bat`: дважды щёлкните `tools\uninstall.bat` в её распакованной папке или сначала установите эту версию.
+
+## Поддержать
+
+ac-dlssg бесплатный. Если он вам помог, можно [угостить автора кофе на Ko-fi](https://ko-fi.com/flopsy2iq) или [подписаться на Patreon](https://www.patreon.com/c/flopsy2iq). Это по желанию.
+
+[![Поддержать на Ko-fi](https://img.shields.io/badge/Поддержать-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/flopsy2iq) [![Поддержать на Patreon](https://img.shields.io/badge/Patreon-FF424D?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/c/flopsy2iq)

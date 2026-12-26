@@ -4,6 +4,24 @@ All notable changes to ac-dlssg are listed here. Versions follow
 [Semantic Versioning](https://semver.org/). The release workflow publishes the
 section of a version as its GitHub release notes.
 
+## [1.3.1] - 2026-12-26
+
+### Added
+
+- **Triple screens: frame generation with angled side screens** (GitHub issue 14). `triple_fg=1` under `[experimental]` in `ac-dlssg.ini` now also works when the side screens are turned towards the driver by the same angle; before, only flat screens worked. DLSS-G gets the middle screen's camera for the whole frame, so artifacts on the side screens are possible; a tester with three 1440p screens at 35 degrees and an RTX 5080 saw none in 2X, 3X and 4X. `triple_fg=2`, the switch of that test build, means the same as `1`. Asymmetric layouts (side screens of different sizes, or turned by different angles) still keep frame generation off, and the window says "triple screens: frame generation needs symmetric side screens (the same size, turned by the same angle)".
+
+### Fixed
+
+- **Flat triple screens measured by hand are accepted.** 1.3.0 refused a layout whose screens differ by a few millimetres or have bezel gaps, though one camera describes it well. Differences of up to 2% are fine now.
+
+### Changed
+
+- The AC DLSS-G window's note reads "Experimental: triple-screen frame generation." without "(flat screens only)".
+
+### Documentation
+
+- The READMEs, the install guides and the release notes link [Patreon](https://www.patreon.com/c/flopsy2iq) next to Ko-fi. ac-dlssg stays free, with every feature.
+
 ## [1.3.0] - 2026-11-26
 
 ### Added

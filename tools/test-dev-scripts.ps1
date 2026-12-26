@@ -2076,8 +2076,9 @@ Invoke-Case 'PK: the friend test package' {
             'docs\INSTALL.ru.md')) {
         $leaf = Split-Path -Leaf $f
         if ($f -like '*.md') {
-            # The Markdown docs are the repository's, with each Patreon link reduced to its text.
+            # The Markdown docs are the repository's, without Patreon badges and with each Patreon link reduced to its text.
             $repoText = [System.IO.File]::ReadAllText((Join-Path $tools "..\$f"))
+            $repoText = [regex]::Replace($repoText, ' ?\[!\[[^\]]*\]\([^)\s]*\)\]\(https?://(?:www\.)?patreon\.com/[^)\s]*\)', '')
             $want = [regex]::Replace($repoText, '\[([^\]]+)\]\(https?://(?:www\.)?patreon\.com/[^)\s]*\)', '$1')
             Check ([System.IO.File]::ReadAllText((Join-Path $pkg "docs\$leaf")) -ceq $want) "docs\$leaf is the repository's $f without its Patreon links"
         } else {

@@ -49,7 +49,7 @@ const char* kSmoothForeign =
 // Triple-screen mode without [experimental] triple_fg=1 names the switch.
 const char* kTripleRefusal =
     "camera mode TRIPLE (triple screen) is not supported yet; [experimental] triple_fg=1 in ac-dlssg.ini tries "
-    "frame generation on flat triple screens";
+    "frame generation on triple screens";
 const char* kOld = "OLD_SWAPCHAIN=1 is not supported";
 const char* kExcl = "EXCLUSIVE_FULLSCREEN=1 is not supported";
 const char* kHdr = "HDR output is not supported";

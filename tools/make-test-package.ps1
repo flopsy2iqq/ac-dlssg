@@ -94,10 +94,12 @@ Set-StrictMode -Version 2.0
 . (Join-Path $PSScriptRoot 'dev-common.ps1')
 
 $repo = Split-Path -Parent $PSScriptRoot
-# Removes links to Patreon from a document and keeps the words: a Markdown
-# link [text](https://www.patreon.com/...) becomes its text, and a bare
-# Patreon URL, with the ": " before it, is dropped.
+# Removes links to Patreon from a document and keeps the words: a badge (an
+# image that links there) goes with the space before it, a Markdown link
+# [text](https://www.patreon.com/...) becomes its text, and a bare Patreon URL,
+# with the ": " before it, is dropped.
 function Remove-PatreonLinks([string]$Text) {
+    $Text = [regex]::Replace($Text, ' ?\[!\[[^\]]*\]\([^)\s]*\)\]\(https?://(?:www\.)?patreon\.com/[^)\s]*\)', '')
     $Text = [regex]::Replace($Text, '\[([^\]]+)\]\(https?://(?:www\.)?patreon\.com/[^)\s]*\)', '$1')
     return [regex]::Replace($Text, ':?[ \t]*https?://(?:www\.)?patreon\.com/[^\s)]*', '')
 }

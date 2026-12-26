@@ -540,16 +540,16 @@ TEST(Config_TripleDiagIsADebugSwitch) {
     CHECK(c.warnings[0].find("triple_diag") != std::string::npos);
 }
 
-// [experimental] triple_fg=1 (1.3.0): frame generation on flat triple
-// screens; 0 by default, and only in [experimental].
+// [experimental] triple_fg=1 (1.3.0): frame generation on triple screens; 0
+// by default, and only in [experimental]. 2 was the switch of the test build
+// for GitHub issue 14 and means 1.
 TEST(Config_TripleFgIsAnExperimentalSwitch) {
     CHECK(!ParseConfig(IniFile::Parse("")).triple_fg);
     CHECK(ParseConfig(IniFile::Parse("[experimental]\ntriple_fg=1\n")).triple_fg);
     CHECK(!ParseConfig(IniFile::Parse("[experimental]\ntriple_fg=0\n")).triple_fg);
     CHECK(!ParseConfig(IniFile::Parse("[debug]\ntriple_fg=1\n")).triple_fg);
-    CHECK(!ParseConfig(IniFile::Parse("[experimental]\ntriple_fg=1\n")).triple_angled);
-    Config angled = ParseConfig(IniFile::Parse("[experimental]\ntriple_fg=2\n"));
-    CHECK(angled.triple_fg && angled.triple_angled && angled.warnings.empty());
+    Config two = ParseConfig(IniFile::Parse("[experimental]\ntriple_fg=2\n"));
+    CHECK(two.triple_fg && two.warnings.empty());
     Config c = ParseConfig(IniFile::Parse("[experimental]\ntriple_fg=yes\n"));
     CHECK(!c.triple_fg);
     REQUIRE(c.warnings.size() == 1);

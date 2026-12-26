@@ -132,7 +132,7 @@ CompatResult EvaluateCompat(const CompatInputs& in, unsigned swapWidth, unsigned
         if (EqualsNoCase(mode, "TRIPLE"))
             return Refuse("camera mode " + mode +
                           " (triple screen) is not supported yet; [experimental] triple_fg=1 in ac-dlssg.ini tries "
-                          "frame generation on flat triple screens");
+                          "frame generation on triple screens");
         if (mode.size() > 6 && EqualsNoCase(mode.substr(0, 6), "__EXT_"))
             return Refuse("custom rendering mode " + mode + " (360, fisheye or split screen) is not supported");
         return Refuse("camera mode " + mode + " is not supported");

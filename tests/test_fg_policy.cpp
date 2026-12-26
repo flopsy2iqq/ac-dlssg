@@ -122,26 +122,33 @@ TEST(FgGate_TripleDiagnosticsKeepItOffFirst) {
 // [experimental] triple_fg=1 (1.3.0): triple-screen mode runs frame
 // generation like one screen: the single view (a chase camera) and the
 // triple view of flat, symmetric screens, for which the CSP app writes one
-// camera for the whole frame. An angled or asymmetric layout keeps it off
-// with its own reason, frame by frame. VR is unchanged.
-TEST(FgGate_TripleFgRunsFlatTripleScreens) {
+// camera for the whole frame. Since 1.3.1 also the triple view of side
+// screens turned by one angle, with the middle screen's camera (GitHub issue
+// 14). Any other layout keeps it off with its own reason, frame by frame. VR
+// is unchanged.
+TEST(FgGate_TripleFgRunsSymmetricTripleScreens) {
     FgGateInputs in = AllowAll();
     in.tripleFg = true;
     in.cameraFlags = kCamTriple;
     CHECK(DecideFg(in).on);
     in.cameraFlags = kCamTriple | kCamTripleFlat;
     CHECK(DecideFg(in).on);
+    in.cameraFlags = kCamTriple | kCamTripleLayout | kCamTripleAngled;
+    CHECK(DecideFg(in).on);
     in.cameraFlags = kCamTriple | kCamTripleLayout;
     FgGateResult r = DecideFg(in);
     CHECK(!r.on && r.perFrame);
     CHECK_EQ(r.reason, std::string(kTripleLayoutFgReason));
     CHECK(std::string(kTripleLayoutFgReason).size() < 160);
-    CHECK(Contains(r.reason, "flat, symmetric screens"));
+    CHECK(Contains(r.reason, "symmetric side screens"));
+    CHECK(!Contains(r.reason, "flat"));
     in.cameraFlags = kCamVR;
     CHECK(Contains(DecideFg(in).reason, "VR or triple-screen"));
     // Without the switch, triple-screen mode stays off as before.
     in.tripleFg = false;
     in.cameraFlags = kCamTriple | kCamTripleFlat;
+    CHECK(Contains(DecideFg(in).reason, "VR or triple-screen"));
+    in.cameraFlags = kCamTriple | kCamTripleLayout | kCamTripleAngled;
     CHECK(Contains(DecideFg(in).reason, "VR or triple-screen"));
     // The diagnostics win.
     in.tripleFg = true;
@@ -153,21 +160,6 @@ TEST(FgGate_TripleFgRunsFlatTripleScreens) {
     in.supported = false;
     in.cameraFlags = kCamTriple | kCamTripleLayout;
     CHECK_EQ(TagPathReason(in, DecideFg(in), true), std::string(kTripleLayoutFgReason));
-}
-
-// triple_fg=2 (the test for GitHub issue 14): symmetric screens whose sides are
-// turned towards the driver run too; any other layout still does not.
-TEST(FgGate_AngledTripleScreensRunOnlyWithTheirOwnSwitch) {
-    FgGateInputs in = AllowAll();
-    in.tripleFg = true;
-    in.cameraFlags = kCamTriple | kCamTripleLayout | kCamTripleAngled;
-    CHECK_EQ(DecideFg(in).reason, std::string(kTripleLayoutFgReason));
-    in.tripleAngled = true;
-    CHECK(DecideFg(in).on);
-    in.cameraFlags = kCamTriple | kCamTripleLayout;
-    CHECK_EQ(DecideFg(in).reason, std::string(kTripleLayoutFgReason));
-    in.cameraFlags = kCamTriple | kCamTripleFlat;
-    CHECK(DecideFg(in).on);
 }
 
 TEST(FgGate_ReplayAndCameraJumpDoNotTurnItOff) {

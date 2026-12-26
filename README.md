@@ -2,7 +2,7 @@
 
 <img src="docs/logo/ac-dlssg-banner.png" alt="ac-dlssg: DLSS Frame Generation for Assetto Corsa" width="100%">
 
-[![English](https://img.shields.io/badge/English-1F1F24?style=for-the-badge)](README.md) [![Русский](https://img.shields.io/badge/Русский-1F1F24?style=for-the-badge)](README.ru.md) [![Install](https://img.shields.io/badge/Install-E10600?style=for-the-badge&logo=windows&logoColor=white)](docs/INSTALL.md) [![Nexus Mods](https://img.shields.io/badge/Nexus_Mods-D98F40?style=for-the-badge)](https://www.nexusmods.com/assettocorsa/mods/124) [![OverTake](https://img.shields.io/badge/OverTake-7B2FBE?style=for-the-badge)](https://www.overtake.gg/downloads/ac-dlssg-dlss-frame-generation-for-assetto-corsa-csp.87821/) [![Support on Ko-fi](https://img.shields.io/badge/Support-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/flopsy2iq)
+[![English](https://img.shields.io/badge/English-1F1F24?style=for-the-badge)](README.md) [![Русский](https://img.shields.io/badge/Русский-1F1F24?style=for-the-badge)](README.ru.md) [![Install](https://img.shields.io/badge/Install-E10600?style=for-the-badge&logo=windows&logoColor=white)](docs/INSTALL.md) [![Nexus Mods](https://img.shields.io/badge/Nexus_Mods-D98F40?style=for-the-badge)](https://www.nexusmods.com/assettocorsa/mods/124) [![OverTake](https://img.shields.io/badge/OverTake-7B2FBE?style=for-the-badge)](https://www.overtake.gg/downloads/ac-dlssg-dlss-frame-generation-for-assetto-corsa-csp.87821/) [![Support on Ko-fi](https://img.shields.io/badge/Support-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/flopsy2iq) [![Support on Patreon](https://img.shields.io/badge/Patreon-FF424D?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/c/flopsy2iq)
 
 [![Release](https://img.shields.io/github/v/release/flopsy2iqq/ac-dlssg?color=E10600)](https://github.com/flopsy2iqq/ac-dlssg/releases/latest) [![Downloads](https://img.shields.io/github/downloads/flopsy2iqq/ac-dlssg/total?color=E10600)](https://github.com/flopsy2iqq/ac-dlssg/releases) [![Build](https://github.com/flopsy2iqq/ac-dlssg/actions/workflows/build.yml/badge.svg)](https://github.com/flopsy2iqq/ac-dlssg/actions/workflows/build.yml) ![NVIDIA RTX 20 | 30 | 40 | 50](https://img.shields.io/badge/NVIDIA-RTX%2020%20%7C%2030%20%7C%2040%20%7C%2050-76B900?logo=nvidia&logoColor=white) [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
@@ -12,7 +12,7 @@ NVIDIA DLSS Frame Generation (DLSS-G 2X, 3X and 4X) for **Assetto Corsa** with *
 
 </div>
 
-**Version 1.3.0. Frame generation works in game.** On the test PC the frame rate doubles with no ghosting and no blur. The pictures are in [Screenshots](#screenshots).
+**Version 1.3.1. Frame generation works in game.** On the test PC the frame rate doubles with no ghosting and no blur. The pictures are in [Screenshots](#screenshots).
 
 Assetto Corsa renders with DirectX 11. DLSS Frame Generation runs only on DirectX 12 and Vulkan, through NVIDIA Streamline. ac-dlssg connects the two:
 
@@ -177,14 +177,14 @@ Open the game folder (in Steam: right-click Assetto Corsa, Manage, Browse local 
 - 3X and 4X run only where the GPU and driver allow them (RTX 50, RTX 40 through MFG-Unlocker, or RTX 30 and RTX 20 through dlssg_for_sm86); elsewhere the bridge uses 2X and says so in the window.
 - MFG-Unlocker on RTX 40 has not been tested by the author of ac-dlssg, who has no RTX 40 card; please report how it runs.
 - CSP app windows and on-screen UI can show small artifacts during fast motion. A HUD-less colour buffer is planned.
-- The following are not supported: VR (the bridge switches itself off), triple screens (experimental, flat screens only, see [Triple screens (experimental)](#triple-screens-experimental)), HDR output, MSAA, `EXCLUSIVE_FULLSCREEN=1`, `OLD_SWAPCHAIN=1`, and letterboxed output.
+- The following are not supported: VR (the bridge switches itself off), triple screens (experimental, behind a switch, see [Triple screens (experimental)](#triple-screens-experimental)), HDR output, MSAA, `EXCLUSIVE_FULLSCREEN=1`, `OLD_SWAPCHAIN=1`, and letterboxed output.
 - Other CSP upscalers (FSR, XeSS) do not provide the inputs frame generation needs.
 
 <a id="triple-screens-help-wanted"></a>
 
 ## Triple screens (experimental)
 
-CSP renders all three screens of Assetto Corsa's triple-screen mode in one frame, with one DLSS call. When the three screens are flat and placed symmetrically (no angled side screens), one camera describes that whole frame, and frame generation can run on it as on one screen. 1.3.0 tries this behind a switch. Add these two lines at the end of `<game>\ac-dlssg\ac-dlssg.ini`:
+CSP renders all three screens of Assetto Corsa's triple-screen mode in one frame, with one DLSS call. Frame generation can run on that frame as on one screen, behind a switch. It works with flat screens and, since 1.3.1, with side screens turned towards you by the same angle. Add these two lines at the end of `<game>\ac-dlssg\ac-dlssg.ini`:
 
 ```ini
 [experimental]
@@ -192,8 +192,10 @@ triple_fg=1
 ```
 
 - CSP's DLSS needs Extra FX, which stays off in triple-screen mode by default: in Content Manager, Settings, Custom Shaders Patch, EXTRA FX, turn it on and turn on "Allow in triple or other multi-view modes".
-- In the cockpit view the CSP app takes the camera from CSP's triple-screen layout; in a chase camera the whole window is one view and works as on one screen. With angled or asymmetric side screens frame generation stays off, and the window says "triple screens: frame generation works only with flat, symmetric screens for now (angled side screens are not supported)".
-- The window says "Experimental: triple-screen frame generation (flat screens only)." It is new: please report how it runs, with your monitors' resolution and the zip of `<game>\ac-dlssg\collect-logs.bat`, in a [GitHub issue](https://github.com/flopsy2iqq/ac-dlssg/issues).
+- In the cockpit view the CSP app takes the camera from CSP's triple-screen layout; in a chase camera the whole window is one view and works as on one screen.
+- **Angled side screens** use the middle screen's camera for the whole frame, so artifacts on the side screens are possible. A tester with three 1440p screens at 35 degrees and an RTX 5080 saw none in 2X, 3X and 4X ([issue 14](https://github.com/flopsy2iqq/ac-dlssg/issues/14)).
+- **Asymmetric layouts** (side screens of different sizes, or turned by different angles) keep frame generation off, and the window says "triple screens: frame generation needs symmetric side screens (the same size, turned by the same angle)". Small differences from measuring by hand are fine.
+- The window says "Experimental: triple-screen frame generation." Please report how it runs, with your monitors' resolution and the zip of `<game>\ac-dlssg\collect-logs.bat`, in a [GitHub issue](https://github.com/flopsy2iqq/ac-dlssg/issues).
 
 Without the switch, triple-screen mode stays off as before, and the window names the switch.
 
@@ -289,12 +291,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\make-test-package.ps1
 Every release zip is built by GitHub Actions from this repository, and the zip and `ac-dlssg.dll` carry build provenance attestations. The release notes list the SHA-256 of both. To check a downloaded file with the GitHub CLI:
 
 ```
-gh attestation verify ac-dlssg-1.3.0.zip --repo flopsy2iqq/ac-dlssg
+gh attestation verify ac-dlssg-1.3.1.zip --repo flopsy2iqq/ac-dlssg
 ```
 
 ## Support
 
-ac-dlssg is free, and every feature stays free. If you want to thank the author, you can [buy a coffee on Ko-fi](https://ko-fi.com/flopsy2iq). It is optional.
+ac-dlssg is free, and every feature stays free. If you want to thank the author, you can [buy a coffee on Ko-fi](https://ko-fi.com/flopsy2iq) or [join on Patreon](https://www.patreon.com/c/flopsy2iq). It is optional.
 
 ## License
 

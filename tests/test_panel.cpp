@@ -766,10 +766,13 @@ TEST(LuaApp_LogsTheTripleConfigurationInTripleScreenModeOnly) {
 // The layout of ac.getTripleConfiguration() is worked out at the start and
 // when CSP reports a change, never per frame: one camera describes the whole
 // frame when every edge is at one distance z (within 1e-3), the screens are
-// side by side, of one height and one scale, and placed symmetrically; its
-// vertical FOV is then 2 * atan((height / 2) / z). In the triple view fill()
-// writes that FOV and the flat flag, or for any other layout the flag that
-// keeps frame generation off; the single view writes the camera as before.
+// side by side, of one height and one scale, and placed symmetrically (within
+// 2% of the frame, since people measure their screens by hand); its vertical
+// FOV is then 2 * atan((height / 2) / z). In the triple view fill() writes
+// that FOV and the flat flag. For side screens turned by one angle it writes
+// the middle screen's FOV and the angled flag, and for any other layout the
+// flag that keeps frame generation off; the single view writes the camera as
+// before.
 // What is written is logged once per change.
 TEST(LuaApp_TripleViewWritesTheLayoutsCameraWhenItIsFlat) {
     const std::string lua = acdb_test::ReadLuaAppFile("AcDlssg.lua");
@@ -784,12 +787,19 @@ TEST(LuaApp_TripleViewWritesTheLayoutsCameraWhenItIsFlat) {
     REQUIRE(!compute.empty());
     CHECK(InOrder(compute, {"triple.flat, triple.fovVDeg, triple.why = false, 0, nil", "ac.getTripleConfiguration()",
                             "screens[0]", "screens[1]", "screens[2]", "local tol = triple.TOLERANCE",
+                            "local z = s1.left.y",
                             "math.abs(s.left.y - z) > tol or math.abs(s.right.y - z) > tol", "'angled screens'",
-                            "math.abs(s.height - s0.height) > tol * s0.height", "(s.right.x - s.left.x) / share",
+                            "math.abs(s.height - s0.height) > loose * s0.height", "(s.right.x - s.left.x) / share",
                             "math.abs(s0.right.x - s1.left.x) > loose * width", "math.abs(s0.left.x + s2.right.x) > loose * width",
                             "'asymmetric screens'", "triple.flat = true",
                             "triple.fovVDeg = math.deg(2 * math.atan((s0.height / 2) / z))"}));
     CHECK(lua.find("TOLERANCE = 1e-3") != std::string::npos);
+    CHECK(lua.find("triple.LOOSE = 0.02") != std::string::npos);
+    const std::string angled = function("triple.computeAngled = function (s0, s1, s2, tol, loose, width)");
+    REQUIRE(!angled.empty());
+    CHECK(InOrder(angled, {"local z = s1.left.y", "math.abs(s1.right.y - z) > near", "loose * s0.height",
+                           "if not mirrored then return end", "triple.angled = true",
+                           "triple.fovVDeg = math.deg(2 * math.atan((s1.height / 2) / z))"}));
     const std::string fill = acdb_test::LuaFunctionBody(lua, "fill");
     REQUIRE(!fill.empty());
     CHECK(InOrder(fill, {"local fov = sim.cameraFOV", "if simHas.isTripleMode and sim.isTripleMode then",
@@ -816,9 +826,8 @@ TEST(LuaApp_WindowSaysThatTripleScreenFrameGenerationIsExperimental) {
     const std::string lua = acdb_test::ReadLuaAppFile("AcDlssg.lua");
     REQUIRE(!lua.empty());
     const std::string window = lua.substr(lua.find("function script.windowMain(dt)"));
-    CHECK(window.find("elseif s.tripleFg ~= 0 then noteCard(cards.tripleFg, nil, "
-                      "'Experimental: triple-screen frame generation (flat screens only).', C.muted)") !=
-          std::string::npos);
+    CHECK(window.find("if s.tripleFg ~= 0 then noteCard(cards.tripleFg, nil, "
+                      "'Experimental: triple-screen frame generation.', C.muted)") != std::string::npos);
     CHECK(lua.find("tripleFg = newCard()") != std::string::npos);
 }
 

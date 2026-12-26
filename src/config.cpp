@@ -143,7 +143,7 @@ Config ParseConfig(const IniFile& ini) {
     }
     ParseBool(ini.Get("debug", "triple_diag"), "triple_diag", &c.triple_diag, &c.warnings);
     if (const auto raw = ini.Get("experimental", "triple_fg"); raw && *raw == "2") {
-        c.triple_fg = c.triple_angled = true;
+        c.triple_fg = true;  // the switch of the test build for GitHub issue 14
     } else {
         ParseBool(raw, "triple_fg", &c.triple_fg, &c.warnings);
     }
