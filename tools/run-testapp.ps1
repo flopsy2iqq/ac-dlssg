@@ -219,6 +219,17 @@ $scenarios = @(
            ' INFO triple-fg: the camera shows the triple view of flat, symmetric screens');
        LogMustNot = @('camera mode TRIPLE \(triple screen\) is not supported', 'VR or triple-screen mode',
            'flat, symmetric screens for now', 'triple-diag: on') },
+    # The same in the triple view of angled, symmetric screens, which only
+    # triple_fg=2 lets through (--camera-flags 2576: kCamTriple |
+    # kCamTripleLayout | kCamTripleAngled).
+    @{ Name = 'triple-fg-angled';   Args = @('--fixture', 'triple', '--fake-ngx', '--fake-camera', '--camera-flags', '2576',
+                                             '--frames', '3000', '--fps-cap', '500', '--expect-proxy', '--expect-fg',
+                                             'pipeline');
+       Ini = @('tag_without_fg=1', '[experimental]', 'triple_fg=2'); Camera = $true;
+       LogMust = @(' INFO config: \[debug\] triple_diag=0 \[experimental\] triple_fg=2', ' INFO triple-fg: triple_fg=2 ',
+           ' INFO triple-fg: the camera shows the triple view of angled, symmetric screens');
+       LogMustNot = @('camera mode TRIPLE \(triple screen\) is not supported', 'VR or triple-screen mode',
+           'flat, symmetric screens for now', 'triple-diag: on') },
     # The triple-screen diagnostics (see the description): 600 frames at 500
     # fps, so that a window of 300 frames ends inside the run.
     @{ Name = 'triple-diag';        Args = @('--fixture', 'triple', '--fake-ngx', '--fake-camera', '--frames', '600',

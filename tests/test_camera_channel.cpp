@@ -86,7 +86,7 @@ static_assert(kCameraVersion == 1u);
 static_assert(kCamJumped == 1u && kCamPaused == 2u && kCamReplay == 4u && kCamVR == 8u && kCamTriple == 16u &&
               kCamMainMenu == 32u && kCamWriteFailed == 64u);
 static_assert(kCamCustomMode == 128u && kCamTripleFlat == 256u && kCamTripleLayout == 512u &&
-              kCamScreenshot == 1024u);
+              kCamScreenshot == 1024u && kCamTripleAngled == 2048u);
 
 TEST(CameraLayout_MagicReadsDlsgInMemory) {
     const uint32_t magic = kCameraMagic;
@@ -207,6 +207,7 @@ TEST(LuaApp_ConstantsMatchTheCppSide) {
     // limit of local variables.
     CHECK_EQ(LuaTableConstant(lua, "triple", "FLAG_FLAT"), static_cast<long long>(kCamTripleFlat));
     CHECK_EQ(LuaTableConstant(lua, "triple", "FLAG_LAYOUT"), static_cast<long long>(kCamTripleLayout));
+    CHECK_EQ(LuaTableConstant(lua, "triple", "FLAG_ANGLED"), static_cast<long long>(kCamTripleAngled));
 
     // ac.writeMemoryMappedFile takes the name without "Local\" (CSP SDK,
     // common/ac_extras_connectmmf.lua) and persists the mapping.

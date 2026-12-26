@@ -155,6 +155,21 @@ TEST(FgGate_TripleFgRunsFlatTripleScreens) {
     CHECK_EQ(TagPathReason(in, DecideFg(in), true), std::string(kTripleLayoutFgReason));
 }
 
+// triple_fg=2 (the test for GitHub issue 14): symmetric screens whose sides are
+// turned towards the driver run too; any other layout still does not.
+TEST(FgGate_AngledTripleScreensRunOnlyWithTheirOwnSwitch) {
+    FgGateInputs in = AllowAll();
+    in.tripleFg = true;
+    in.cameraFlags = kCamTriple | kCamTripleLayout | kCamTripleAngled;
+    CHECK_EQ(DecideFg(in).reason, std::string(kTripleLayoutFgReason));
+    in.tripleAngled = true;
+    CHECK(DecideFg(in).on);
+    in.cameraFlags = kCamTriple | kCamTripleLayout;
+    CHECK_EQ(DecideFg(in).reason, std::string(kTripleLayoutFgReason));
+    in.cameraFlags = kCamTriple | kCamTripleFlat;
+    CHECK(DecideFg(in).on);
+}
+
 TEST(FgGate_ReplayAndCameraJumpDoNotTurnItOff) {
     FgGateInputs in = AllowAll();
     in.cameraFlags = kCamReplay | kCamJumped;

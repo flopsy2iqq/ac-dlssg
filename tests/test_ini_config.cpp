@@ -547,6 +547,9 @@ TEST(Config_TripleFgIsAnExperimentalSwitch) {
     CHECK(ParseConfig(IniFile::Parse("[experimental]\ntriple_fg=1\n")).triple_fg);
     CHECK(!ParseConfig(IniFile::Parse("[experimental]\ntriple_fg=0\n")).triple_fg);
     CHECK(!ParseConfig(IniFile::Parse("[debug]\ntriple_fg=1\n")).triple_fg);
+    CHECK(!ParseConfig(IniFile::Parse("[experimental]\ntriple_fg=1\n")).triple_angled);
+    Config angled = ParseConfig(IniFile::Parse("[experimental]\ntriple_fg=2\n"));
+    CHECK(angled.triple_fg && angled.triple_angled && angled.warnings.empty());
     Config c = ParseConfig(IniFile::Parse("[experimental]\ntriple_fg=yes\n"));
     CHECK(!c.triple_fg);
     REQUIRE(c.warnings.size() == 1);

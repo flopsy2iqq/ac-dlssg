@@ -66,7 +66,12 @@ struct Config {
     // compat lets triple-screen mode through, and the CSP app writes one
     // camera for the whole frame of flat, symmetric screens; triple_diag=1
     // wins and keeps frame generation off.
-    bool triple_fg = false;  // [experimental] triple_fg=0|1
+    bool triple_fg = false;  // [experimental] triple_fg=0|1|2
+    // triple_fg=2, a test: also on symmetric screens whose sides are turned
+    // towards the driver. DLSS-G then gets the middle screen's camera for the
+    // whole frame, which is wrong for the side screens; their motion vectors
+    // are right.
+    bool triple_angled = false;
     std::vector<std::string> warnings;    // human-readable parse problems
 };
 

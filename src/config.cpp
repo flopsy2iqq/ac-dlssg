@@ -142,7 +142,11 @@ Config ParseConfig(const IniFile& ini) {
         }
     }
     ParseBool(ini.Get("debug", "triple_diag"), "triple_diag", &c.triple_diag, &c.warnings);
-    ParseBool(ini.Get("experimental", "triple_fg"), "triple_fg", &c.triple_fg, &c.warnings);
+    if (const auto raw = ini.Get("experimental", "triple_fg"); raw && *raw == "2") {
+        c.triple_fg = c.triple_angled = true;
+    } else {
+        ParseBool(raw, "triple_fg", &c.triple_fg, &c.warnings);
+    }
     // A repeated key is a trap (a hand-added line above an older default
     // block): say which value won.
     for (const auto& [key, values] : ini.Repeats(kSection)) {

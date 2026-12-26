@@ -30,6 +30,9 @@ enum CameraFlags : uint32_t {
     kCamTripleFlat = 256,    // flat, symmetric screens: fovVDeg is the whole frame's, from the layout
     kCamTripleLayout = 512,  // an angled or asymmetric layout, which no single camera describes
     kCamScreenshot = 1024,   // AC is making an accumulation screenshot (ac.getSim().isMakingScreenshot)
+    // With kCamTripleLayout: side screens turned by one angle beside a middle
+    // screen that faces the camera; fovVDeg is the middle screen's (triple_fg=2).
+    kCamTripleAngled = 2048,
 };
 
 struct CameraLayout {

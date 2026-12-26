@@ -40,6 +40,7 @@ struct FgGateInputs {
     std::string vramRefusal;      // non-empty: the video memory guard keeps DLSS-G off
     bool tripleDiag = false;      // the triple-screen diagnostics run (triple_diag.h)
     bool tripleFg = false;        // experimental triple-screen frame generation (TripleFgActive)
+    bool tripleAngled = false;    // with tripleFg: angled, symmetric screens too (triple_fg=2)
 };
 
 // Why DLSS-G stays off while the triple-screen diagnostics run.
@@ -81,6 +82,7 @@ struct FgGateResult {
 // 14. kCamVR, or kCamTriple without tripleFg
 //                      "VR or triple-screen mode"               (per frame)
 // 14a. kCamTripleLayout kTripleLayoutFgReason                   (per frame)
+//      (not with kCamTripleAngled and tripleAngled)
 // 15. !constantsOk     "frame constants refused: <constantsWhy>" (per frame)
 // 16. vramRefusal      vramRefusal
 // kCamReplay and kCamJumped never turn DLSS-G off (a jump only sets reset).

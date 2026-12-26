@@ -786,7 +786,7 @@ TEST(LuaApp_TripleViewWritesTheLayoutsCameraWhenItIsFlat) {
                             "screens[0]", "screens[1]", "screens[2]", "local tol = triple.TOLERANCE",
                             "math.abs(s.left.y - z) > tol or math.abs(s.right.y - z) > tol", "'angled screens'",
                             "math.abs(s.height - s0.height) > tol * s0.height", "(s.right.x - s.left.x) / share",
-                            "math.abs(s0.right.x - s1.left.x) > tol * width", "math.abs(s0.left.x + s2.right.x) > tol * width",
+                            "math.abs(s0.right.x - s1.left.x) > loose * width", "math.abs(s0.left.x + s2.right.x) > loose * width",
                             "'asymmetric screens'", "triple.flat = true",
                             "triple.fovVDeg = math.deg(2 * math.atan((s0.height / 2) / z))"}));
     CHECK(lua.find("TOLERANCE = 1e-3") != std::string::npos);
@@ -795,6 +795,7 @@ TEST(LuaApp_TripleViewWritesTheLayoutsCameraWhenItIsFlat) {
     CHECK(InOrder(fill, {"local fov = sim.cameraFOV", "if simHas.isTripleMode and sim.isTripleMode then",
                          "simHas.isTripleScreenAvailable and sim.isTripleScreenAvailable", "if view and triple.flat then",
                          "choice, fov, tripleFlags = 'flat', triple.fovVDeg, FLAG_TRIPLE + triple.FLAG_FLAT",
+                         "elseif view and triple.angled then", "choice, fov = 'angled', triple.fovVDeg",
                          "elseif view then", "choice, tripleFlags = 'layout', FLAG_TRIPLE + triple.FLAG_LAYOUT",
                          "if choice ~= triple.choice", "triple.noteFov(",
                          "math.abs(fov - prevFov) > JUMP.maxFovDeg", "flags = flags + tripleFlags"}));
@@ -815,7 +816,7 @@ TEST(LuaApp_WindowSaysThatTripleScreenFrameGenerationIsExperimental) {
     const std::string lua = acdb_test::ReadLuaAppFile("AcDlssg.lua");
     REQUIRE(!lua.empty());
     const std::string window = lua.substr(lua.find("function script.windowMain(dt)"));
-    CHECK(window.find("if s.tripleFg ~= 0 then noteCard(cards.tripleFg, nil, "
+    CHECK(window.find("elseif s.tripleFg ~= 0 then noteCard(cards.tripleFg, nil, "
                       "'Experimental: triple-screen frame generation (flat screens only).', C.muted)") !=
           std::string::npos);
     CHECK(lua.find("tripleFg = newCard()") != std::string::npos);

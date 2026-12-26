@@ -47,7 +47,8 @@ FgGateResult DecideFg(const FgGateInputs& in) {
     if (in.cameraFlags & kCamScreenshot) return Off("accumulation screenshot in progress", true);
     if ((in.cameraFlags & kCamVR) || ((in.cameraFlags & kCamTriple) && !in.tripleFg))
         return Off("VR or triple-screen mode", true);
-    if (in.cameraFlags & kCamTripleLayout) return Off(kTripleLayoutFgReason, true);
+    if ((in.cameraFlags & kCamTripleLayout) && !(in.tripleAngled && (in.cameraFlags & kCamTripleAngled)))
+        return Off(kTripleLayoutFgReason, true);
     if (in.cameraFlags & kCamCustomMode) return Off("custom rendering mode (360, fisheye or split screen)", true);
     if (!in.constantsOk) return Off("frame constants refused: " + in.constantsWhy, true);
     if (!in.vramRefusal.empty()) return Off(in.vramRefusal, false);

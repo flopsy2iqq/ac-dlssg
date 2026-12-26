@@ -46,6 +46,7 @@ struct PresenterEnvironment {
     // Experimental triple-screen frame generation runs (TripleFgActive): the
     // gate lets triple-screen mode through, and the panel shows a note.
     bool triple_fg = false;
+    bool triple_angled = false;  // with triple_fg: angled, symmetric screens too (triple_fg=2)
     const CameraChannel* camera = nullptr;  // nullptr: CameraChannel::Get()
     // Spec 6.9, the in-game panel: the status section the presenter publishes
     // into and the control section it reads the Lua app's requests from, and

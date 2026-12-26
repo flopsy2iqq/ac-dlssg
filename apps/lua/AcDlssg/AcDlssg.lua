@@ -62,7 +62,7 @@ local FLAG_SCREENSHOT = 1024 -- AC is making an accumulation screenshot: frame g
 -- frame's (one camera describes the frame); FLAG_LAYOUT for an angled or
 -- asymmetric layout, which no single camera describes. The single view (a
 -- chase camera: the whole window is one view) has neither.
-local triple = { started = false, available = nil, lines = 0, FLAG_FLAT = 256, FLAG_LAYOUT = 512 }
+local triple = { started = false, available = nil, lines = 0, FLAG_FLAT = 256, FLAG_LAYOUT = 512, FLAG_ANGLED = 2048 }
 
 -- A camera cut: the camera moved further in one frame than anything in AC
 -- drives (1 m plus 150 m/s over the frame's real or simulated time, whichever
@@ -151,7 +151,9 @@ local function fill()
   -- Triple-screen mode. In the triple view of flat, symmetric screens one
   -- camera describes the whole frame: its vertical FOV from the layout
   -- (triple.compute) and FLAG_FLAT; any other layout gets FLAG_LAYOUT, which
-  -- keeps frame generation off. The single view stays as it is.
+  -- keeps frame generation off. Side screens turned by the same angle also get
+  -- FLAG_ANGLED and the middle screen's FOV, for the test of triple_fg=2. The
+  -- single view stays as it is.
   local tripleFlags = 0
   if simHas.isTripleMode and sim.isTripleMode then
     tripleFlags = FLAG_TRIPLE
@@ -159,10 +161,13 @@ local function fill()
     local choice = 'single'
     if view and triple.flat then
       choice, fov, tripleFlags = 'flat', triple.fovVDeg, FLAG_TRIPLE + triple.FLAG_FLAT
+    elseif view and triple.angled then
+      choice, fov = 'angled', triple.fovVDeg
+      tripleFlags = FLAG_TRIPLE + triple.FLAG_LAYOUT + triple.FLAG_ANGLED
     elseif view then
       choice, tripleFlags = 'layout', FLAG_TRIPLE + triple.FLAG_LAYOUT
     end
-    if choice ~= triple.choice or (choice == 'flat' and fov ~= triple.fovWritten) then
+    if choice ~= triple.choice or ((choice == 'flat' or choice == 'angled') and fov ~= triple.fovWritten) then
       triple.choice, triple.fovWritten = choice, fov
       if triple.noteFov then triple.noteFov(choice, sim.cameraFOV, fov) end
     end
@@ -1343,7 +1348,8 @@ function script.windowMain(dt)
   -- The video memory guard's note: tight (on anyway), or not enough (off).
   if texts.vramNote ~= '' then wrappedText(texts.vramNote, COLOR_WARN) end
   if s.vsyncNote ~= 0 then noteCard(cards.vsync, nil, TEXT_VSYNC, C.muted) else cards.vsync.alpha = 0 end
-  if s.tripleFg ~= 0 then noteCard(cards.tripleFg, nil, 'Experimental: triple-screen frame generation (flat screens only).', C.muted) else cards.tripleFg.alpha = 0 end
+  if s.tripleFg == 2 then noteCard(cards.tripleFg, nil, 'Test: frame generation on angled triple screens.', C.muted)
+  elseif s.tripleFg ~= 0 then noteCard(cards.tripleFg, nil, 'Experimental: triple-screen frame generation (flat screens only).', C.muted) else cards.tripleFg.alpha = 0 end
   if s.driverWarning ~= 0 then noteCard(cards.driver, nil, texts.warning, s.driverWarning == DRIVER_NOTE and C.muted or COLOR_WARN) else cards.driver.alpha = 0 end
 
   saveButton(now)
@@ -1456,6 +1462,9 @@ end
 
 triple.MAX_LINES = 40
 triple.TOLERANCE = 1e-3
+-- Of the frame's width. CSP rounds the screens' shares to 0.333, 0.334 and
+-- 0.333, and bezel correction leaves gaps of about a centimetre.
+triple.LOOSE = 0.02
 triple.why = 'the layout is not read yet'
 
 -- One line into CSP's log, at most MAX_LINES in a session.
@@ -1474,6 +1483,7 @@ end
 -- start and when CSP reports a change, never per frame.
 triple.compute = function ()
   triple.flat, triple.fovVDeg, triple.why = false, 0, nil
+  triple.angled = false
   if not ac.getTripleConfiguration then
     triple.why = 'this CSP build has no ac.getTripleConfiguration()'
     return
@@ -1486,6 +1496,7 @@ triple.compute = function ()
     return
   end
   local tol = triple.TOLERANCE
+  local loose = triple.LOOSE
   local z = s0.left.y
   local width = s2.right.x - s0.left.x
   if not (z > tol and width > tol and s0.height > tol) then
@@ -1495,6 +1506,7 @@ triple.compute = function ()
   for _, s in ipairs({ s0, s1, s2 }) do
     if math.abs(s.left.y - z) > tol or math.abs(s.right.y - z) > tol then
       triple.why = 'angled screens'
+      triple.computeAngled(s0, s1, s2, tol)
       return
     end
     if math.abs(s.height - s0.height) > tol * s0.height then
@@ -1502,21 +1514,39 @@ triple.compute = function ()
       return
     end
     local share = s.xTo - s.xFrom
-    if not (share > tol) or math.abs((s.right.x - s.left.x) / share - width) > tol * width then
+    if not (share > tol) or math.abs((s.right.x - s.left.x) / share - width) > loose * width then
       triple.why = 'screens of different scales'
       return
     end
   end
-  if math.abs(s0.right.x - s1.left.x) > tol * width or math.abs(s1.right.x - s2.left.x) > tol * width then
+  if math.abs(s0.right.x - s1.left.x) > loose * width or math.abs(s1.right.x - s2.left.x) > loose * width then
     triple.why = 'screens that are not side by side'
     return
   end
-  if math.abs(s0.left.x + s2.right.x) > tol * width then
+  if math.abs(s0.left.x + s2.right.x) > loose * width then
     triple.why = 'asymmetric screens'
     return
   end
   triple.flat = true
   triple.fovVDeg = math.deg(2 * math.atan((s0.height / 2) / z))
+end
+
+-- Side screens turned towards the driver by the same angle, beside a middle
+-- screen that faces the camera, all of one height: no camera describes this
+-- frame, but the middle screen's describes its own third exactly. With
+-- triple_fg=2 (a test) the bridge gives it to DLSS-G for the whole frame.
+triple.computeAngled = function (s0, s1, s2, tol)
+  local z = s1.left.y
+  if not (z > tol) or math.abs(s1.right.y - z) > tol then return end
+  for _, s in ipairs({ s1, s2 }) do
+    if math.abs(s.height - s0.height) > tol * s0.height then return end
+  end
+  local mirrored = math.abs(s0.left.x + s2.right.x) <= tol and math.abs(s0.left.y - s2.right.y) <= tol
+    and math.abs(s0.right.x + s2.left.x) <= tol and math.abs(s0.right.y - s2.left.y) <= tol
+    and math.abs(s1.left.x + s1.right.x) <= tol
+  if not mirrored then return end
+  triple.angled = true
+  triple.fovVDeg = math.deg(2 * math.atan((s1.height / 2) / z))
 end
 
 -- Once per change of what fill() writes in triple-screen mode: CSP's camera
@@ -1526,6 +1556,9 @@ triple.noteFov = function (choice, cameraFov, written)
   if choice == 'flat' then
     text = string.format("the triple view of flat, symmetric screens: CSP's camera FOV %.2f, the layout's %.2f;"
       .. " writing the layout's", cameraFov, written)
+  elseif choice == 'angled' then
+    text = string.format("the triple view of angled, symmetric screens: CSP's camera FOV %.2f, the middle screen's"
+      .. " %.2f; writing the middle screen's (used only with triple_fg=2)", cameraFov, written)
   elseif choice == 'layout' then
     text = string.format("the triple view of a layout that no single camera describes (%s): CSP's camera FOV"
       .. " %.2f; writing it, and frame generation stays off", tostring(triple.why), cameraFov)
