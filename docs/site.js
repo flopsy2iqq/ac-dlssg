@@ -112,7 +112,7 @@
     const gap = before ? now - before : 0;
     before = now;
     if (gap > 0 && gap < 100) time += gap / 1000;
-    if (!screen && gap) {
+    if (!screen && gap > 0 && gap < 60) {  // a hidden page gets a frame a second: not the screen's pace
       gaps.push(gap);
       if (gaps.length === 45) { gaps.sort((a, b) => a - b); screen = 1000 / gaps[22]; tell(); }
     }
