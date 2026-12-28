@@ -18,6 +18,7 @@ DOCS = SITE.parent / "docs"
 BASE = "https://flopsy2iqq.github.io/ac-dlssg/"
 REPO = "https://github.com/flopsy2iqq/ac-dlssg"
 INDEXNOW = "c41d9e02ab7f4e6d8a15f3b07926ce58"  # public by design: proves to Bing and Yandex that this site sent the addresses
+GOOGLE = "-Y0Z1K-ymSxxKch0ijh2fshT1QVQQoes07JbuahOA78"  # public by design: proves to Google Search Console whose site this is; keep it in the pages
 PAGES = {"home": "", "install": "install/", "help": "help/"}
 LANGS = ("en", "ru")
 
@@ -204,6 +205,7 @@ def frame(lang, page, title, description, body, data, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
+<meta name="google-site-verification" content="{GOOGLE}">
 <link rel="canonical" href="{url(lang)}">
 {alternates}
 <meta name="theme-color" content="#0b0a0c">
