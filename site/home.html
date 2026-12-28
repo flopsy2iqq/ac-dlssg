@@ -1,0 +1,87 @@
+<main id="top">
+
+<section class="scene hero" id="race" data-real="30">
+  <canvas class="without" aria-hidden="true"></canvas>
+  <canvas class="with" aria-hidden="true"></canvas>
+  <div class="words">
+    <h1>[[DLSS Frame Generation for Assetto Corsa||Генерация кадров DLSS для Assetto Corsa]]</h1>
+    <p>[[ac-dlssg puts NVIDIA's generated frames between the real ones: 2X, 3X or 4X, on RTX 20, 30, 40 and 50, with Custom Shaders Patch. Free and open source.||ac-dlssg вставляет сгенерированные NVIDIA кадры между настоящими: 2X, 3X или 4X, на RTX 20, 30, 40 и 50, вместе с Custom Shaders Patch. Бесплатно и с открытым кодом.]]</p>
+    <p class="buttons">%buttons% <a class="second" href="%install%">[[How to install||Как установить]]</a></p>
+  </div>
+  <div class="line"></div>
+  <span class="side left"><b data-made>2X</b> <span data-made-fps>60 fps</span></span><span class="side right">[[Real frames||Настоящие]] <span>30 fps</span></span>
+  <div class="handle" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="66" aria-label="[[How much of the track shows generated frames||Какая часть трассы показана с генерацией кадров]]"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 2 12l7 7zM15 5v14l7-7z"/></svg></div>
+  <div class="gears" role="group" aria-label="[[The drawing||Рисунок]]">
+    <button type="button" data-times="2" aria-pressed="true">2X</button><button type="button" data-times="3" aria-pressed="false">3X</button><button type="button" data-times="4" aria-pressed="false">4X</button><button type="button" class="hold" data-stop="[[Stop||Стоп]]" data-go="[[Drive||Ехать]]">[[Stop||Стоп]]</button>
+    <p class="note" id="screen" data-text="[[A drawing in your browser, not the game: drag the line. Your screen shows about {n} pictures a second.||Это рисунок в браузере, не игра: тяните линию. Ваш экран показывает около {n} кадров в секунду.]]" data-limit="[[That is why {m} looks no smoother here than it can show. The same holds in the game.||Поэтому {m} не может выглядеть здесь плавнее, чем он показывает. В игре так же.]]">[[A drawing in your browser, not the game: drag the line.||Это рисунок в браузере, не игра: тяните линию.]]</p>
+  </div>
+</section>
+
+<section class="wide intro">
+  <h2>[[What it does||Что он делает]]</h2>
+  <div class="lead">
+    <p>[[Assetto Corsa draws with DirectX 11, and NVIDIA's frame generation wants DirectX 12. ac-dlssg connects the two. The game goes on as before, its finished frames pass through a DirectX 12 window, and DLSS puts new ones between them. Depth and motion come from the DLSS that CSP already runs.||Assetto Corsa рисует через DirectX 11, а генерации кадров NVIDIA нужен DirectX 12. ac-dlssg соединяет их. Игра работает как раньше, готовые кадры проходят через окно DirectX 12, и DLSS вставляет между ними новые. Глубину и движение даёт DLSS, который уже работает в CSP.]]</p>
+  </div>
+  <dl class="facts">
+    <div><dt>[[One installer||Один установщик]]</dt><dd>[[It finds the game through Steam and fetches what your card needs. The uninstaller puts everything back.||Он находит игру через Steam и скачивает то, что нужно вашей карте. Удаление возвращает всё на место.]]</dd></div>
+    <div><dt>[[A window in the game||Окно в игре]]</dt><dd>[[Switch 2X, 3X and 4X while you drive. If frame generation is off, the window says why.||Переключайте 2X, 3X и 4X на ходу. Если генерация выключена, окно скажет почему.]]</dd></div>
+    <div><dt>Ctrl+F10</dt><dd>[[On and off in the same corner, to judge with your own eyes.||Включить и выключить в одном и том же повороте и сравнить самому.]]</dd></div>
+    <div><dt>[[Open source||Открытый код]]</dt><dd>[[GPL-3.0. GitHub builds every release from <a href="%repo%">the public code</a>.||GPL-3.0. Каждый выпуск собирает GitHub из <a href="%repo%">открытого кода</a>.]]</dd></div>
+  </dl>
+</section>
+
+<section class="wide speed" id="measured">
+  <h2>[[Measured in the game||Измерено в игре]]</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="[[Measured frame rates||Измеренные кадры в секунду]]">
+  <table class="results">
+    <caption>[[Frames per second: drawn by the game, and shown on the screen||Кадров в секунду: нарисовано игрой и показано на экране]]</caption>
+    <thead><tr><th scope="col">[[Graphics card||Видеокарта]]</th><th scope="col">[[Mode||Режим]]</th><th scope="col">[[Real||Настоящих]]</th><th scope="col">[[On screen||На экране]]</th></tr></thead>
+    <tbody>
+%results%
+    </tbody>
+  </table>
+  </div>
+  <p class="lead">[[Generated frames cost some of the real ones, and the higher the mode, the more. The picture moves like all of them together, but the steering answers at the pace of the real ones. So start from a frame rate you like to drive with, and take 2X first.||Сгенерированные кадры забирают часть настоящих, и чем выше режим, тем больше. Картинка движется со скоростью всех кадров вместе, но руль отвечает в темпе настоящих. Поэтому начните с частоты, на которой вам удобно ехать, и сперва возьмите 2X.]]</p>
+  <ul class="shots">
+%shots%
+  </ul>
+  <p class="note">[[The counters are marked in the pictures: CSP's own shows the real frames, the NVIDIA overlay what reaches the screen. The scenes differ, so compare within a line of the table and not between cards.||Счётчики отмечены на снимках: свой счётчик CSP показывает настоящие кадры, оверлей NVIDIA то, что доходит до экрана. Сцены разные, поэтому сравнивайте внутри строки, а не карты между собой.]]</p>
+</section>
+
+<section class="wide speed" id="cards">
+  <h2>[[Which cards can do it||Какие карты подойдут]]</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="[[Graphics cards||Видеокарты]]">
+  <table class="cards">
+    <thead><tr><th scope="col">[[Graphics card||Видеокарта]]</th><th scope="col">[[Modes||Режимы]]</th><th scope="col">[[How||Как]]</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">RTX 50</th><td>2X, 3X, 4X</td><td>[[NVIDIA supports all of it.||NVIDIA поддерживает всё сама.]]</td></tr>
+      <tr><th scope="row">RTX 40</th><td>2X, 3X, 4X</td><td>[[NVIDIA allows 2X. For 3X and 4X the installer fetches <a href="%help%#rtx-40-and-mfg-unlocker">MFG-Unlocker</a>, which is unofficial.||NVIDIA разрешает 2X. Для 3X и 4X установщик скачает неофициальный <a href="%help%#rtx-40-и-mfg-unlocker">MFG-Unlocker</a>.]]</td></tr>
+      <tr><th scope="row">RTX 30, RTX 2050</th><td>2X, 3X, 4X</td><td>[[Through <a href="%help%#rtx-30-and-dlssg_for_sm86">dlssg_for_sm86</a>, also unofficial; the installer fetches it. Laptops too.||Через <a href="%help%#про-dlssg_for_sm86">dlssg_for_sm86</a>, тоже неофициальный; установщик скачает его. Ноутбуки тоже.]]</td></tr>
+      <tr><th scope="row">RTX 20</th><td>2X, 3X, 4X</td><td>[[The same way. <a href="%help%#rtx-20">Tried on an RTX 2070 SUPER</a>.||Так же. <a href="%help%#rtx-20">Проверено на RTX 2070 SUPER</a>.]]</td></tr>
+      <tr><th scope="row">GTX, MX</th><td>[[no||нет]]</td><td>[[These chips have no DLSS.||У этих чипов нет DLSS.]]</td></tr>
+      <tr><th scope="row">AMD Radeon RX 6000+</th><td>[[another mod||другой мод]]</td><td>[[<a href="https://github.com/ghostnappa2345-dot/ac-fsrfg">ac-fsrfg</a>, a fork by ghostnappa2345-dot, does it with AMD FSR.||<a href="https://github.com/ghostnappa2345-dot/ac-fsrfg">ac-fsrfg</a>, форк ghostnappa2345-dot, делает это через AMD FSR.]]</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">[[The two unofficial tools lift a limit that NVIDIA set, which its SDK license forbids to licensees. Whether you use them is your decision: the installer can leave each of them out. The author has no RTX 40, so tell us how it runs there.||Два неофициальных инструмента снимают ограничение NVIDIA, а лицензия её SDK запрещает это лицензиатам. Пользоваться ими или нет, решаете вы: установщик может обойтись без каждого. У автора нет RTX 40, поэтому расскажите, как мод работает там.]]</p>
+</section>
+
+<section class="wide get-it" id="download">
+  <h2>[[Download ac-dlssg %version%||Скачать ac-dlssg %version%]]</h2>
+  <p class="buttons">%buttons% <a class="second" href="https://www.nexusmods.com/assettocorsa/mods/124">Nexus Mods</a> <a class="second" href="https://www.overtake.gg/downloads/ac-dlssg-dlss-frame-generation-for-assetto-corsa-csp.87821/">OverTake</a></p>
+  <ol class="steps">
+    <li>[[You need a CSP preview build, 0.3.0 or newer, with its DLSS turned on and MSAA off.||Нужна preview-сборка CSP, 0.3.0 или новее, со включённым DLSS и выключенным MSAA.]]</li>
+    <li>[[Close the game, unpack the zip and double-click <code>install.bat</code>.||Закройте игру, распакуйте zip и дважды щёлкните <code>install.bat</code>.]]</li>
+    <li>[[Check the game folder it found, and let it download NVIDIA's files, about 276 MB.||Проверьте найденную папку игры и дайте скачать файлы NVIDIA, около 276 МБ.]]</li>
+    <li>[[Start the game and drive. Frame generation turns on by itself.||Запускайте игру и поезжайте. Генерация включится сама.]]</li>
+  </ol>
+  <p>[[<a href="%install%">The guide</a> shows where each setting is. Prefer to watch? <a href="https://www.youtube.com/watch?v=dXHG9-oGhWk">4Tash's video</a> goes through the install and tests it in the game.||<a href="%install%">Инструкция</a> показывает, где каждая настройка. Удобнее смотреть? <a href="https://www.youtube.com/watch?v=dXHG9-oGhWk">Видео 4Tash</a> проходит установку по шагам и проверяет мод в игре.]]</p>
+</section>
+
+<section class="wide questions" id="questions">
+  <h2>[[Questions||Вопросы]]</h2>
+%faq%
+  <p>[[Not here? <a href="%help%">Help</a> covers error messages, triple screens and every card. Or <a href="%repo%/issues">open an issue on GitHub</a> with the zip from <code>collect-logs.bat</code>.||Нет ответа? <a href="%help%">Справка</a> разбирает сообщения об ошибках, тройные мониторы и каждую карту. Или <a href="%repo%/issues">напишите на GitHub</a> и приложите zip из <code>collect-logs.bat</code>.]]</p>
+</section>
+
+</main>

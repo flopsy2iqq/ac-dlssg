@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ac-dlssg: DLSS Frame Generation mod for Assetto Corsa</title>
+<meta name="description" content="Free mod that adds NVIDIA DLSS Frame Generation 2X, 3X and 4X to Assetto Corsa with CSP, on RTX 20, 30, 40 and 50. In our test 41 fps became 160.">
+<link rel="canonical" href="https://flopsy2iqq.github.io/ac-dlssg/">
+<link rel="alternate" hreflang="en" href="https://flopsy2iqq.github.io/ac-dlssg/">
+<link rel="alternate" hreflang="ru" href="https://flopsy2iqq.github.io/ac-dlssg/ru/">
+<link rel="alternate" hreflang="x-default" href="https://flopsy2iqq.github.io/ac-dlssg/">
+<meta name="theme-color" content="#0b0a0c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ac-dlssg">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://flopsy2iqq.github.io/ac-dlssg/">
+<meta property="og:title" content="ac-dlssg: DLSS Frame Generation mod for Assetto Corsa">
+<meta property="og:description" content="Free mod that adds NVIDIA DLSS Frame Generation 2X, 3X and 4X to Assetto Corsa with CSP, on RTX 20, 30, 40 and 50. In our test 41 fps became 160.">
+<meta property="og:image" content="https://flopsy2iqq.github.io/ac-dlssg/logo/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="logo/ac-dlssg-mark.svg">
+<link rel="icon" type="image/png" href="logo/ac-dlssg-mark-512.png">
+<link rel="stylesheet" href="site.css?v=68b3197f">
+<script src="site.js?v=ace5a091" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://flopsy2iqq.github.io/ac-dlssg/#mod",
+   "name": "ac-dlssg",
+   "alternateName": [
+    "AC DLSS-G",
+    "Assetto Corsa DLSS Frame Generation"
+   ],
+   "description": "Free mod that adds NVIDIA DLSS Frame Generation 2X, 3X and 4X to Assetto Corsa with CSP, on RTX 20, 30, 40 and 50. In our test 41 fps became 160.",
+   "url": "https://flopsy2iqq.github.io/ac-dlssg/",
+   "applicationCategory": "GameApplication",
+   "applicationSubCategory": "Game mod",
+   "operatingSystem": "Windows 10, Windows 11",
+   "softwareVersion": "1.3.1",
+   "datePublished": "2026-09-29",
+   "dateModified": "2026-12-26",
+   "downloadUrl": "https://github.com/flopsy2iqq/ac-dlssg/releases/download/v1.3.1/ac-dlssg-1.3.1.zip",
+   "fileSize": "0.7 MB",
+   "softwareRequirements": "Assetto Corsa, Custom Shaders Patch 0.3.0-preview, NVIDIA GeForce RTX",
+   "releaseNotes": "https://github.com/flopsy2iqq/ac-dlssg/releases/tag/v1.3.1",
+   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "image": "https://flopsy2iqq.github.io/ac-dlssg/logo/social-preview.png",
+   "screenshot": [
+    "https://flopsy2iqq.github.io/ac-dlssg/screenshots/fg4x-2.jpg",
+    "https://flopsy2iqq.github.io/ac-dlssg/screenshots/fg4x-3.jpg",
+    "https://flopsy2iqq.github.io/ac-dlssg/screenshots/fg2x-1.jpg",
+    "https://flopsy2iqq.github.io/ac-dlssg/screenshots/fg2x-4.jpg",
+    "https://flopsy2iqq.github.io/ac-dlssg/screenshots/fg4x-1.jpg",
+    "https://flopsy2iqq.github.io/ac-dlssg/screenshots/fg4x-laptop-1.jpg"
+   ],
+   "author": {
+    "@type": "Person",
+    "name": "flopsy2iq",
+    "url": "https://flopsy2iq.love",
+    "sameAs": [
+     "https://github.com/flopsy2iqq"
+    ]
+   },
+   "sameAs": [
+    "https://github.com/flopsy2iqq/ac-dlssg",
+    "https://www.nexusmods.com/assettocorsa/mods/124",
+    "https://www.overtake.gg/downloads/ac-dlssg-dlss-frame-generation-for-assetto-corsa-csp.87821/"
+   ],
+   "about": {
+    "@type": "VideoGame",
+    "name": "Assetto Corsa",
+    "url": "https://store.steampowered.com/app/244210/Assetto_Corsa/"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "name": "ac-dlssg",
+   "url": "https://flopsy2iqq.github.io/ac-dlssg/",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "The frame rate did not change. Why?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "CSP's own counter shows only the real frames. Look at the NVIDIA overlay (Alt+R), or open the AC DLSS-G window in the game: it shows both numbers, and if frame generation is off, it says why. The usual reasons are that CSP's DLSS is off or MSAA is on."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need an RTX 40 or RTX 50?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. RTX 20 and RTX 30 work too, laptops included, through dlssg_for_sm86, which the installer downloads from its author. GTX cards have no DLSS and cannot do it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which CSP do I need?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A preview build, 0.3.0-preview or newer, with Extra FX and DLSS turned on. CSP's author offers preview builds on Patreon. FSR and XeSS in CSP do not give frame generation what it needs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work in VR?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No, and it is not planned. A headset gets its frames from SteamVR, Oculus or OpenXR and not from the window on the monitor. ac-dlssg switches itself off in VR; use the frame synthesis of your headset instead."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work with triple screens?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, as an experiment behind a switch: flat screens, or side screens turned by the same angle. How to turn it on"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "I see ghosting. What helps?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "With DLAA, untick FXAA and keep post-processing on. At night or behind lights, set CSP's DLSS preset to M."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "It stutters on my G-Sync or FreeSync monitor.",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "That happens when more frames come than the monitor can show. In the NVIDIA Control Panel set Vertical sync to On for Assetto Corsa and keep G-Sync on."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need ReShade?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. If you use ReShade 6.8 or newer with add-on support, ac-dlssg loads through it, and the installer picks the right way by itself."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I remove it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open the folder ac-dlssg in the game folder and double-click uninstall.bat. It restores every file the installer changed."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#top">To the content</a>
+<header class="bar">
+  <a class="brand" href="./"><img src="logo/ac-dlssg-mark.svg" width="32" height="32" alt="">ac-dlssg</a>
+  <nav aria-label="Pages">
+    <a href="install/">Install</a>
+    <a href="help/">Help</a>
+    <a href="#questions">Questions</a>
+    <a href="https://github.com/flopsy2iqq/ac-dlssg">GitHub</a>
+  </nav>
+  <a class="language" href="ru/" hreflang="ru" lang="ru">Русский</a>
+  <a class="get" href="#download">Download</a>
+</header>
+<main id="top">
+
+<section class="scene hero" id="race" data-real="30">
+  <canvas class="without" aria-hidden="true"></canvas>
+  <canvas class="with" aria-hidden="true"></canvas>
+  <div class="words">
+    <h1>DLSS Frame Generation for Assetto Corsa</h1>
+    <p>ac-dlssg puts NVIDIA's generated frames between the real ones: 2X, 3X or 4X, on RTX 20, 30, 40 and 50, with Custom Shaders Patch. Free and open source.</p>
+    <p class="buttons"><a class="button" href="https://github.com/flopsy2iqq/ac-dlssg/releases/download/v1.3.1/ac-dlssg-1.3.1.zip">Download 1.3.1</a> <span class="version">zip, 0.7 MB, Windows 10 and 11</span> <a class="second" href="install/">How to install</a></p>
+  </div>
+  <div class="line"></div>
+  <span class="side left"><b data-made>2X</b> <span data-made-fps>60 fps</span></span><span class="side right">Real frames <span>30 fps</span></span>
+  <div class="handle" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="66" aria-label="How much of the track shows generated frames"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 2 12l7 7zM15 5v14l7-7z"/></svg></div>
+  <div class="gears" role="group" aria-label="The drawing">
+    <button type="button" data-times="2" aria-pressed="true">2X</button><button type="button" data-times="3" aria-pressed="false">3X</button><button type="button" data-times="4" aria-pressed="false">4X</button><button type="button" class="hold" data-stop="Stop" data-go="Drive">Stop</button>
+    <p class="note" id="screen" data-text="A drawing in your browser, not the game: drag the line. Your screen shows about {n} pictures a second." data-limit="That is why {m} looks no smoother here than it can show. The same holds in the game.">A drawing in your browser, not the game: drag the line.</p>
+  </div>
+</section>
+
+<section class="wide intro">
+  <h2>What it does</h2>
+  <div class="lead">
+    <p>Assetto Corsa draws with DirectX 11, and NVIDIA's frame generation wants DirectX 12. ac-dlssg connects the two. The game goes on as before, its finished frames pass through a DirectX 12 window, and DLSS puts new ones between them. Depth and motion come from the DLSS that CSP already runs.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>One installer</dt><dd>It finds the game through Steam and fetches what your card needs. The uninstaller puts everything back.</dd></div>
+    <div><dt>A window in the game</dt><dd>Switch 2X, 3X and 4X while you drive. If frame generation is off, the window says why.</dd></div>
+    <div><dt>Ctrl+F10</dt><dd>On and off in the same corner, to judge with your own eyes.</dd></div>
+    <div><dt>Open source</dt><dd>GPL-3.0. GitHub builds every release from <a href="https://github.com/flopsy2iqq/ac-dlssg">the public code</a>.</dd></div>
+  </dl>
+</section>
+
+<section class="wide speed" id="measured">
+  <h2>Measured in the game</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="Measured frame rates">
+  <table class="results">
+    <caption>Frames per second: drawn by the game, and shown on the screen</caption>
+    <thead><tr><th scope="col">Graphics card</th><th scope="col">Mode</th><th scope="col">Real</th><th scope="col">On screen</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">GeForce RTX 3080</th><td>2X</td><td class="real">62</td><td class="shown" style="--a:36%;--b:73%">124</td></tr>
+      <tr><th scope="row">GeForce RTX 3080</th><td>4X</td><td class="real">41</td><td class="shown" style="--a:24%;--b:94%">160</td></tr>
+      <tr><th scope="row">GeForce RTX 2070 SUPER</th><td>2X</td><td class="real">52</td><td class="shown" style="--a:31%;--b:61%">104</td></tr>
+      <tr><th scope="row">GeForce RTX 2070 SUPER</th><td>3X</td><td class="real">43</td><td class="shown" style="--a:25%;--b:76%">130</td></tr>
+      <tr><th scope="row">GeForce RTX 2070 SUPER</th><td>4X</td><td class="real">39</td><td class="shown" style="--a:23%;--b:92%">156</td></tr>
+      <tr><th scope="row">RTX 3050 Ti Laptop, 4 GB</th><td>2X</td><td class="real">31</td><td class="shown" style="--a:18%;--b:35%">60</td></tr>
+      <tr><th scope="row">RTX 3050 Ti Laptop, 4 GB</th><td>4X</td><td class="real">23</td><td class="shown" style="--a:14%;--b:52%">89</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="lead">Generated frames cost some of the real ones, and the higher the mode, the more. The picture moves like all of them together, but the steering answers at the pace of the real ones. So start from a frame rate you like to drive with, and take 2X first.</p>
+  <ul class="shots">
+    <li><a href="screenshots/fg4x-2.jpg"><img src="media/fg4x-2-1280.webp" width="1280" height="720" loading="lazy" alt="Assetto Corsa, DLSS-G 4X in a tunnel: 40 real frames, 159 on screen"></a><p>4X in a tunnel: 40 real frames, 159 on screen</p></li>
+    <li><a href="screenshots/fg4x-3.jpg"><img src="media/fg4x-3-1280.webp" width="1280" height="720" loading="lazy" alt="Assetto Corsa, DLSS-G 4X in the rain at sunset: 40 real frames, 169 on screen"></a><p>4X in the rain at sunset: 40 real frames, 169 on screen</p></li>
+    <li><a href="screenshots/fg2x-1.jpg"><img src="media/fg2x-1-1280.webp" width="1280" height="719" loading="lazy" alt="Assetto Corsa, DLSS-G 2X in the cockpit: 62 real frames, 124 on screen"></a><p>2X in the cockpit: 62 real frames, 124 on screen</p></li>
+    <li><a href="screenshots/fg2x-4.jpg"><img src="media/fg2x-4-1280.webp" width="1280" height="719" loading="lazy" alt="Assetto Corsa, DLSS-G 2X from the side: 58 real frames, 116 on screen"></a><p>2X from the side: 58 real frames, 116 on screen</p></li>
+    <li><a href="screenshots/fg4x-1.jpg"><img src="media/fg4x-1-1280.webp" width="1280" height="723" loading="lazy" alt="Assetto Corsa, DLSS-G 4X after the rain: 41 real frames, 160 on screen"></a><p>4X after the rain: 41 real frames, 160 on screen</p></li>
+    <li><a href="screenshots/fg4x-laptop-1.jpg"><img src="media/fg4x-laptop-1-1280.webp" width="1280" height="720" loading="lazy" alt="Assetto Corsa, DLSS-G 4X on an RTX 3050 Ti laptop: 23 real frames, 89 on screen"></a><p>4X on an RTX 3050 Ti laptop: 23 real frames, 89 on screen</p></li>
+  </ul>
+  <p class="note">The counters are marked in the pictures: CSP's own shows the real frames, the NVIDIA overlay what reaches the screen. The scenes differ, so compare within a line of the table and not between cards.</p>
+</section>
+
+<section class="wide speed" id="cards">
+  <h2>Which cards can do it</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="Graphics cards">
+  <table class="cards">
+    <thead><tr><th scope="col">Graphics card</th><th scope="col">Modes</th><th scope="col">How</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">RTX 50</th><td>2X, 3X, 4X</td><td>NVIDIA supports all of it.</td></tr>
+      <tr><th scope="row">RTX 40</th><td>2X, 3X, 4X</td><td>NVIDIA allows 2X. For 3X and 4X the installer fetches <a href="help/#rtx-40-and-mfg-unlocker">MFG-Unlocker</a>, which is unofficial.</td></tr>
+      <tr><th scope="row">RTX 30, RTX 2050</th><td>2X, 3X, 4X</td><td>Through <a href="help/#rtx-30-and-dlssg_for_sm86">dlssg_for_sm86</a>, also unofficial; the installer fetches it. Laptops too.</td></tr>
+      <tr><th scope="row">RTX 20</th><td>2X, 3X, 4X</td><td>The same way. <a href="help/#rtx-20">Tried on an RTX 2070 SUPER</a>.</td></tr>
+      <tr><th scope="row">GTX, MX</th><td>no</td><td>These chips have no DLSS.</td></tr>
+      <tr><th scope="row">AMD Radeon RX 6000+</th><td>another mod</td><td><a href="https://github.com/ghostnappa2345-dot/ac-fsrfg">ac-fsrfg</a>, a fork by ghostnappa2345-dot, does it with AMD FSR.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">The two unofficial tools lift a limit that NVIDIA set, which its SDK license forbids to licensees. Whether you use them is your decision: the installer can leave each of them out. The author has no RTX 40, so tell us how it runs there.</p>
+</section>
+
+<section class="wide get-it" id="download">
+  <h2>Download ac-dlssg 1.3.1</h2>
+  <p class="buttons"><a class="button" href="https://github.com/flopsy2iqq/ac-dlssg/releases/download/v1.3.1/ac-dlssg-1.3.1.zip">Download 1.3.1</a> <span class="version">zip, 0.7 MB, Windows 10 and 11</span> <a class="second" href="https://www.nexusmods.com/assettocorsa/mods/124">Nexus Mods</a> <a class="second" href="https://www.overtake.gg/downloads/ac-dlssg-dlss-frame-generation-for-assetto-corsa-csp.87821/">OverTake</a></p>
+  <ol class="steps">
+    <li>You need a CSP preview build, 0.3.0 or newer, with its DLSS turned on and MSAA off.</li>
+    <li>Close the game, unpack the zip and double-click <code>install.bat</code>.</li>
+    <li>Check the game folder it found, and let it download NVIDIA's files, about 276 MB.</li>
+    <li>Start the game and drive. Frame generation turns on by itself.</li>
+  </ol>
+  <p><a href="install/">The guide</a> shows where each setting is. Prefer to watch? <a href="https://www.youtube.com/watch?v=dXHG9-oGhWk">4Tash's video</a> goes through the install and tests it in the game.</p>
+</section>
+
+<section class="wide questions" id="questions">
+  <h2>Questions</h2>
+  <details><summary>The frame rate did not change. Why?</summary><p>CSP's own counter shows only the real frames. Look at the NVIDIA overlay (Alt+R), or open the AC DLSS-G window in the game: it shows both numbers, and if frame generation is off, it says why. The usual reasons are that CSP's DLSS is off or MSAA is on.</p></details>
+  <details><summary>Do I need an RTX 40 or RTX 50?</summary><p>No. RTX 20 and RTX 30 work too, laptops included, through dlssg_for_sm86, which the installer downloads from its author. GTX cards have no DLSS and cannot do it.</p></details>
+  <details><summary>Which CSP do I need?</summary><p>A preview build, 0.3.0-preview or newer, with Extra FX and DLSS turned on. CSP's author offers preview builds on Patreon. FSR and XeSS in CSP do not give frame generation what it needs.</p></details>
+  <details><summary>Does it work in VR?</summary><p>No, and it is not planned. A headset gets its frames from SteamVR, Oculus or OpenXR and not from the window on the monitor. ac-dlssg switches itself off in VR; use the frame synthesis of your headset instead.</p></details>
+  <details><summary>Does it work with triple screens?</summary><p>Yes, as an experiment behind a switch: flat screens, or side screens turned by the same angle. <a href="help/#triple-screens-experimental">How to turn it on</a></p></details>
+  <details><summary>I see ghosting. What helps?</summary><p>With DLAA, untick FXAA and keep post-processing on. At night or behind lights, set CSP's DLSS preset to M.</p></details>
+  <details><summary>It stutters on my G-Sync or FreeSync monitor.</summary><p>That happens when more frames come than the monitor can show. In the NVIDIA Control Panel set Vertical sync to On for Assetto Corsa and keep G-Sync on.</p></details>
+  <details><summary>Do I need ReShade?</summary><p>No. If you use ReShade 6.8 or newer with add-on support, ac-dlssg loads through it, and the installer picks the right way by itself.</p></details>
+  <details><summary>How do I remove it?</summary><p>Open the folder <code>ac-dlssg</code> in the game folder and double-click <code>uninstall.bat</code>. It restores every file the installer changed.</p></details>
+  <p>Not here? <a href="help/">Help</a> covers error messages, triple screens and every card. Or <a href="https://github.com/flopsy2iqq/ac-dlssg/issues">open an issue on GitHub</a> with the zip from <code>collect-logs.bat</code>.</p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wide">
+    <ul>
+      <li><a href="./">ac-dlssg</a></li>
+      <li><a href="install/">How to install</a></li>
+      <li><a href="help/">Help</a></li>
+      <li><a href="https://github.com/flopsy2iqq/ac-dlssg/releases">All versions</a></li>
+      <li><a href="https://github.com/flopsy2iqq/ac-dlssg">Source code</a></li>
+      <li><a href="https://www.nexusmods.com/assettocorsa/mods/124">Nexus Mods</a></li>
+      <li><a href="https://www.overtake.gg/downloads/ac-dlssg-dlss-frame-generation-for-assetto-corsa-csp.87821/">OverTake</a></li>
+      <li><a href="https://flopsy2iqq.github.io/sotf-complete/">For Sons Of The Forest: sotf-complete</a></li>
+    </ul>
+    <p>ac-dlssg is free, and every feature stays free. If you want to say thank you: <a href="https://ko-fi.com/flopsy2iq">Ko-fi</a> or <a href="https://www.patreon.com/c/flopsy2iq">Patreon</a>. It is optional.</p>
+    <p>An unofficial project, not affiliated with or endorsed by Kunos Simulazioni, NVIDIA or the makers of Custom Shaders Patch. Assetto Corsa, NVIDIA, GeForce RTX and DLSS are trademarks of their owners. ac-dlssg contains no files of NVIDIA: the installer downloads them from NVIDIA's own release.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ac-dlssg help: frame generation off, ghosting, triple screens</title>
+<meta name="description" content="DLSS Frame Generation does not start in Assetto Corsa? What the messages mean, ghosting, stutter, Smooth Motion, triple screens, RTX 20, 30 and 40.">
+<link rel="canonical" href="https://flopsy2iqq.github.io/ac-dlssg/help/">
+<link rel="alternate" hreflang="en" href="https://flopsy2iqq.github.io/ac-dlssg/help/">
+<link rel="alternate" hreflang="ru" href="https://flopsy2iqq.github.io/ac-dlssg/ru/help/">
+<link rel="alternate" hreflang="x-default" href="https://flopsy2iqq.github.io/ac-dlssg/help/">
+<meta name="theme-color" content="#0b0a0c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ac-dlssg">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://flopsy2iqq.github.io/ac-dlssg/help/">
+<meta property="og:title" content="ac-dlssg help: frame generation off, ghosting, triple screens">
+<meta property="og:description" content="DLSS Frame Generation does not start in Assetto Corsa? What the messages mean, ghosting, stutter, Smooth Motion, triple screens, RTX 20, 30 and 40.">
+<meta property="og:image" content="https://flopsy2iqq.github.io/ac-dlssg/logo/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../logo/ac-dlssg-mark.svg">
+<link rel="icon" type="image/png" href="../logo/ac-dlssg-mark-512.png">
+<link rel="stylesheet" href="../site.css?v=68b3197f">
+<script src="../site.js?v=ace5a091" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ac-dlssg",
+     "item": "https://flopsy2iqq.github.io/ac-dlssg/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Help",
+     "item": "https://flopsy2iqq.github.io/ac-dlssg/help/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#top">To the content</a>
+<header class="bar">
+  <a class="brand" href="../"><img src="../logo/ac-dlssg-mark.svg" width="32" height="32" alt="">ac-dlssg</a>
+  <nav aria-label="Pages">
+    <a href="../install/">Install</a>
+    <a href="../help/" aria-current="page">Help</a>
+    <a href="../#questions">Questions</a>
+    <a href="https://github.com/flopsy2iqq/ac-dlssg">GitHub</a>
+  </nav>
+  <a class="language" href="../ru/help/" hreflang="ru" lang="ru">Русский</a>
+  <a class="get" href="../#download">Download</a>
+</header>
+<main id="top" class="doc">
+<header class="wide">
+<h1>Help</h1>
+<div class="lead"><p>What the messages of the mod mean, what to do about them, and what is special about each generation of cards.</p></div>
+</header>
+<div class="wide columns">
+<nav class="contents" aria-label="On this page"><ul>
+<li><a href="#use">Use</a></li>
+<li><a href="#if-something-goes-wrong">If something goes wrong</a></li>
+<li><a href="#known-limitations">Known limitations</a></li>
+<li><a href="#triple-screens-experimental">Triple screens (experimental)</a></li>
+<li><a href="#rtx-20">RTX 20</a></li>
+<li><a href="#rtx-30-and-dlssg_for_sm86">RTX 30 and dlssg_for_sm86</a></li>
+<li><a href="#rtx-40-and-mfg-unlocker">RTX 40 and MFG-Unlocker</a></li>
+<li><a href="#nvidia-smooth-motion-rtx-40-and-rtx-50">NVIDIA Smooth Motion (RTX 40 and RTX 50)</a></li>
+</ul></nav>
+<div class="text guide">
+<h2 id="use">Use</h2>
+<ul>
+<li><strong>Ctrl+F10</strong> switches frame generation on and off, for an A/B comparison of the same scene.</li>
+<li>The <strong>AC DLSS-G</strong> window (CSP's app bar, in both install modes: in the game, move the mouse to the right edge of the screen, the app bar slides out, and click the AC DLSS-G logo; the window also opens by itself the first time) has the same switch, shows why frame generation is off, the real and output fps, the bridge's GPU time and video memory, and <strong>Save as default</strong> keeps the current switches in <code>ac-dlssg.ini</code>.
+<ul>
+<li><strong>2X / 3X / 4X</strong> choose how many frames are shown per real frame; the change applies at once. 3X and 4X need a GPU and driver that allow them: RTX 50, RTX 40 through MFG-Unlocker (unofficial), or RTX 30 and RTX 20 through dlssg_for_sm86 when NVIDIA's frame generation there reports multi frame support. A button above what the GPU allows is greyed out, and its hover text says why: "NVIDIA enables 3X/4X only on RTX 50" on an RTX 40 without MFG-Unlocker, "MFG-Unlocker is loaded but did not unlock 3X/4X" when it did not work, "not supported by this GPU/driver" elsewhere. A note under the buttons says when a lower multiplier is used and why (the GPU's maximum, or not enough video memory for the higher one).</li>
+<li>The GPU line under Details says ", RTX 40 via MFG-Unlocker (unofficial)" when MFG-Unlocker unlocked 3X/4X, and ", MFG-Unlocker loaded but did not unlock" when Streamline still allows 2X only.</li>
+<li>Under the video memory line, a note in orange says "video memory is tight ... frame generation on anyway" when the bridge turned frame generation on with little memory to spare. When it keeps frame generation off, the status line says "Off: not enough video memory ... lower CSP texture quality, shadows or the render resolution".</li>
+<li>After <strong>Save as default</strong> the window says <strong>Restart the game to apply</strong>: the saved switches are the ones the game starts with next time (the current session already uses them).</li>
+</ul></li>
+<li>CSP's own FPS counter shows real frames. Use the NVIDIA overlay (Alt+R), RTSS or another external counter to see the frames on screen.</li>
+<li>While CSP makes an accumulation screenshot (a motion shot), frame generation turns off by itself, so that the shot comes out right; it turns on again afterwards.</li>
+<li>Settings are in <code>&lt;game&gt;\ac-dlssg\ac-dlssg.ini</code>: <code>start_with_fg</code>, <code>hotkey</code>, <code>log_level</code>, <code>fg_multiplier</code> (2, 3 or 4; <strong>Save as default</strong> writes it too), <code>fg_vram_headroom_mib</code> and <code>mfg_unlocker</code> (1, the default, loads the MFG-Unlocker the installer put into <code>ac-dlssg\mfg</code> on an RTX 40; 0 keeps NVIDIA's 2X).
+<ul>
+<li><code>fg_vram_headroom_mib=auto</code> (the default) is the video memory kept free on top of what frame generation needs, adapted to the GPU: none when the card's video memory budget is below 6 GB, 256 MiB above. With <code>auto</code>, frame generation also turns on when 2X falls short by at most 128 MiB (or a tenth of what it needs, if that is more), as long as at least half of what it needs is free. A number of MiB instead keeps exactly that much free and never turns frame generation on short. When that number is what keeps frame generation off and <code>auto</code> would let it run, the mod fixes it by itself: it switches to <code>auto</code> at once, saves <code>fg_vram_headroom_mib=auto</code> in <code>ac-dlssg.ini</code>, and the window says "Video memory setting fixed". No restart is needed.</li>
+<li>Upgrading from an older build replaces an old default <code>fg_vram_headroom_mib=512</code> or <code>=0</code> (with the comment line the installer wrote above it) by <code>auto</code>; a value you set yourself stays.</li>
+</ul></li>
+</ul>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<ul>
+<li><strong>"download of ... failed" (or "remote server error") during the install.</strong> A download from GitHub failed. The message names the address: open it in a web browser, which saves the file the message names (for example <code>streamline-sdk-v2.14.1.zip</code>), put that file next to <code>install.bat</code> and run <code>install.bat</code> again. The installer uses it instead of the download, after the same checks (size, SHA-256 and NVIDIA's signatures); a file that does not match is refused.</li>
+<li><strong>The game starts but the frame rate does not change.</strong> Look at <code>&lt;game&gt;\ac-dlssg\logs\bridge.log</code>. The line <code>fg: DLSS-G on</code> means frame generation runs. A line <code>fg: frame without DLSS-G: &lt;reason&gt;</code>, or <code>DLSS-G is not supported on this adapter (...)</code>, says why it does not.</li>
+<li><strong>"Not enough video memory" in the window.</strong> Frame generation needs the memory the window names. Lower CSP's texture quality, shadows or the render resolution; the bridge checks again every 60 frames and turns frame generation on when it fits.</li>
+<li><strong>Stutter or a poor 1% low while frame generation runs, on a G-Sync or FreeSync monitor.</strong> This happens when the frames on screen go above the monitor's refresh rate with VSync off (for example 2X at 83 real fps, so 166 fps, on a 144 Hz monitor). Set NVIDIA Control Panel &gt; Manage 3D settings &gt; Program settings &gt; Assetto Corsa (<code>acs.exe</code>): <strong>Vertical sync = On</strong>, and keep G-Sync on. Reflex then caps the output just below the refresh rate, which is the setup NVIDIA recommends for frame generation (<a href="https://github.com/flopsy2iqq/ac-dlssg/issues/3">issue 3</a>).</li>
+<li><strong>RTX 40: the window says "MFG-Unlocker loaded but did not unlock".</strong> Streamline still allows 2X only. <code>bridge.log</code> has a line <code>fg: DLSS-G provider: &lt;path&gt;, version &lt;v&gt;</code>: MFG-Unlocker patches only the provider versions it knows, and an NVIDIA app override can swap in another one. MFG-Unlocker's own log is <code>%TEMP%\RTXMFG-acs-&lt;id&gt;.log</code>; <code>collect-logs.bat</code> collects it.</li>
+<li><strong>Ghosting at night or behind lights:</strong> set CSP's DLSS preset to <strong>M</strong> (Content Manager: Settings, Custom Shaders Patch, ADJUSTMENTS, Upscaling, DLSS preset). The tested setup uses M.</li>
+<li><strong>"NVIDIA Smooth Motion ... is active for Assetto Corsa" in the window</strong> (RTX 40 and RTX 50, <a href="https://github.com/flopsy2iqq/ac-dlssg/issues/10">issue 10</a>). Smooth Motion is the NVIDIA driver's own frame generation. It can take over Assetto Corsa even when the NVIDIA App shows it off, and DLSS-G cannot run on top of it, so the bridge passes the game through. Run <code>install.bat</code> again and confirm the Windows prompt: it turns Smooth Motion off for Assetto Corsa (<a href="#nvidia-smooth-motion-rtx-40-and-rtx-50">see above</a>); then restart the game. To do it by hand, use <a href="https://github.com/Orbmu2k/nvidiaProfileInspector">NVIDIA Profile Inspector</a> (it asks for administrator rights): choose the profile <strong>Assetto Corsa</strong>, set <strong>Smooth Motion - Enabled APIs</strong> (setting <code>0xB0CC0875</code>) to <strong>5</strong>, which clears its DX11 bit (2) and keeps DX12 and Vulkan, click <strong>Apply changes</strong> and restart the game. If the window still says so, check the global profile (<strong>_GLOBAL_DRIVER_PROFILE</strong>) too and set the same value there.</li>
+<li><strong>"NVIDIA Smooth Motion ... is on for AC" in the window, after <code>install.bat</code> turned it off.</strong> The window then names the profile and the next step. "... though the profile "Assetto Corsa" keeps DX11 out" means the game's profile already excludes DX11, so <code>install.bat</code> has nothing left to do there: in NVIDIA Profile Inspector, set <strong>Smooth Motion - Enabled APIs</strong> to <strong>5</strong> in the global profile (<strong>_GLOBAL_DRIVER_PROFILE</strong>, the "Base Profile") as well, click <strong>Apply changes</strong> and restart the game. "acs.exe gets another game's NVIDIA profile" means the game is not in a folder named <code>assettocorsa</code>, and the installer leaves that profile alone (<a href="#nvidia-smooth-motion-rtx-40-and-rtx-50">see above</a>): set the same value in the profile the window names.</li>
+<li><strong>VR</strong> is not supported and not planned. Frame generation runs in the swap chain that shows the game on the monitor, while a headset gets its frames from SteamVR, the Oculus runtime or OpenXR, which pace and reproject them themselves; NVIDIA does not support DLSS Frame Generation in VR. ac-dlssg switches itself off when Assetto Corsa starts in OpenVR, Oculus or OpenXR mode. For smoother VR use the runtime's own frame synthesis: SteamVR Motion Smoothing, Meta ASW (CSP: Display mode: VR, Use ASW 2.0) or your OpenXR runtime's reprojection.</li>
+<li><strong>Neural rendering:</strong> CSP's built-in Neural Rendering works together with ac-dlssg. The third-party ReShade add-ons <strong>DLSS 5 Bridge</strong> (<code>dlss5-bridge.addon64</code>) and <strong>RenoDX DLSS5</strong> (<code>renodx-dlss5.addon64</code>) cannot run together with ac-dlssg yet: DLSS 5 Bridge replaces CSP's DLSS call, so frame generation gets no depth or motion vectors, and both hook the same NVIDIA functions. While one of them is loaded, the bridge passes the game through and the window says so. Use CSP's built-in Neural Rendering instead, or remove the add-on (or untick it in ReShade's Add-ons tab) for frame generation.</li>
+<li><strong>Warnings from Streamline</strong> (<code>sl:</code> lines in <code>bridge.log</code>, and <code>sl.log</code>): <code>slDLSSGGetState must be synchronized with the present thread</code> and <code>Invalid backbuffer resource extent</code> once at start, and <code>Couldn&#x27;t lock the mutex on async present</code> or <code>Out of order frame</code> right after frame generation switches off, are harmless. They appear on every driver, in working logs too.</li>
+<li><strong>"Bridge and window versions differ" in the window.</strong> The bridge and the AC DLSS-G app come from different releases. Close the game and run <code>install.bat</code> of one release again.</li>
+<li><strong>The game crashes or does not start.</strong> First double-click <code>&lt;game&gt;\ac-dlssg\collect-logs.bat</code> and keep the zip (see the next point), then run <code>&lt;game&gt;\ac-dlssg\uninstall.bat</code>; the game is then back to how it was. The zip stays in <code>&lt;game&gt;\ac-dlssg</code>.</li>
+<li><strong>Reporting a problem:</strong> double-click <code>&lt;game&gt;\ac-dlssg\collect-logs.bat</code> after the game is closed. It only reads files and writes one zip into <code>&lt;game&gt;\ac-dlssg</code>; the window prints its full path. Attach that zip to a <a href="https://github.com/flopsy2iqq/ac-dlssg/issues">GitHub issue</a>.</li>
+</ul>
+<h2 id="known-limitations">Known limitations</h2>
+<ul>
+<li>3X and 4X run only where the GPU and driver allow them (RTX 50, RTX 40 through MFG-Unlocker, or RTX 30 and RTX 20 through dlssg_for_sm86); elsewhere the bridge uses 2X and says so in the window.</li>
+<li>MFG-Unlocker on RTX 40 has not been tested by the author of ac-dlssg, who has no RTX 40 card; please report how it runs.</li>
+<li>CSP app windows and on-screen UI can show small artifacts during fast motion. A HUD-less colour buffer is planned.</li>
+<li>The following are not supported: VR (the bridge switches itself off), triple screens (experimental, behind a switch, see <a href="#triple-screens-experimental">Triple screens (experimental)</a>), HDR output, MSAA, <code>EXCLUSIVE_FULLSCREEN=1</code>, <code>OLD_SWAPCHAIN=1</code>, and letterboxed output.</li>
+<li>Other CSP upscalers (FSR, XeSS) do not provide the inputs frame generation needs.</li>
+</ul>
+<h2 id="triple-screens-experimental">Triple screens (experimental)</h2>
+<p>CSP renders all three screens of Assetto Corsa's triple-screen mode in one frame, with one DLSS call. Frame generation can run on that frame as on one screen, behind a switch. It works with flat screens and, since 1.3.1, with side screens turned towards you by the same angle. Add these two lines at the end of <code>&lt;game&gt;\ac-dlssg\ac-dlssg.ini</code>:</p>
+<pre><code>[experimental]
+triple_fg=1</code></pre>
+<ul>
+<li>CSP's DLSS needs Extra FX, which stays off in triple-screen mode by default: in Content Manager, Settings, Custom Shaders Patch, EXTRA FX, turn it on and turn on "Allow in triple or other multi-view modes".</li>
+<li>In the cockpit view the CSP app takes the camera from CSP's triple-screen layout; in a chase camera the whole window is one view and works as on one screen.</li>
+<li><strong>Angled side screens</strong> use the middle screen's camera for the whole frame, so artifacts on the side screens are possible. A tester with three 1440p screens at 35 degrees and an RTX 5080 saw none in 2X, 3X and 4X (<a href="https://github.com/flopsy2iqq/ac-dlssg/issues/14">issue 14</a>).</li>
+<li><strong>Asymmetric layouts</strong> (side screens of different sizes, or turned by different angles) keep frame generation off, and the window says "triple screens: frame generation needs symmetric side screens (the same size, turned by the same angle)". Small differences from measuring by hand are fine.</li>
+<li>The window says "Experimental: triple-screen frame generation." Please report how it runs, with your monitors' resolution and the zip of <code>&lt;game&gt;\ac-dlssg\collect-logs.bat</code>, in a <a href="https://github.com/flopsy2iqq/ac-dlssg/issues">GitHub issue</a>.</li>
+</ul>
+<p>Without the switch, triple-screen mode stays off as before, and the window names the switch.</p>
+<h2 id="rtx-20">RTX 20</h2>
+<p>Since its release 0.3.1, dlssg_for_sm86 also runs DLSS Frame Generation on RTX 20 (Turing): the 2060, 2070 and 2080, including the Super and Ti models and laptop GPUs, and TITAN RTX and Quadro RTX. Its README says that RTX 20 uses the same stock <code>dlssg_sm86.ini</code> as RTX 30, and its author tested an RTX 2080 Ti with 0.3.x. So the installer puts dlssg_for_sm86 on RTX 20 just as on RTX 30, and the AC DLSS-G window says "RTX 20 via dlssg_for_sm86 (experimental)".</p>
+<p>A tester confirmed it on an RTX 2070 SUPER: 52 real fps became 104 at 2X, 43 became 130 at 3X and 39 became 156 at 4X, with no stutter or crashes. Thank you to everyone who signed up as a tester, and to the RTX 2050 laptop owner who ran 2X, 3X and 4X on that Ampere chip, first with their own test build and then with the 1.2.0 test build. We have enough testers now, so please do not open new tester issues.</p>
+<ul>
+<li><strong>Which cards:</strong> a Turing chip with tensor cores whose name says RTX. The installer tells them apart by the PCI device ID and by the name Windows reports. GTX 16 cards (also those built on the RTX 2060's chip, such as some GTX 1660 SUPER and GTX 1650), MX and T-series GPUs have no tensor cores and no DLSS; the installer says so and installs no dlssg_for_sm86 there. Run the installer with the NVIDIA driver installed: without it Windows names the card "Microsoft Basic Display Adapter", and the installer installs no dlssg_for_sm86 and says to install the driver and run <code>install.bat</code> again.</li>
+<li><strong>What you need:</strong> Windows 10 (2004 or newer) or 11 with hardware-accelerated GPU scheduling, Assetto Corsa with a CSP 0.3.0 preview build and DLSS turned on, and NVIDIA driver R580 or newer.</li>
+<li><strong>Multipliers:</strong> 3X and 4X show up only when NVIDIA's frame generation on that card reports multi frame support; the bridge never goes above what Streamline allows, and never above 4X.</li>
+<li><strong>If it does not work:</strong> open an issue and attach the zip from <code>ac-dlssg\collect-logs.bat</code>. <code>ac-dlssg\uninstall.bat</code> puts the game folder back as it was.</li>
+</ul>
+<h2 id="rtx-30-and-dlssg_for_sm86">RTX 30 and dlssg_for_sm86</h2>
+<p>NVIDIA locks DLSS Frame Generation to RTX 40 and newer. <a href="https://github.com/sdli1995/dlssg_for_sm86">dlssg_for_sm86</a> by sdli1995, which includes Coldwood1026's RTX 20 work, lifts that lock on RTX 30 (and on the RTX 2050, an Ampere chip too) and, since its release 0.3.1, on RTX 20 (confirmed on an RTX 2070 SUPER, see <a href="#rtx-20">RTX 20</a>). The author agreed to this project pointing to it.</p>
+<ul>
+<li>ac-dlssg does not contain or modify it. On an RTX 30, RTX 2050 or RTX 20 the installer downloads exactly <code>version.dll</code> and <code>dlssg_sm86.ini</code> of release 0.3.5 (commit <code>9621db5</code>) from the author's repository on your PC, checks their git hashes (and the SHA-256 of <code>version.dll</code>) before it installs anything, and prints this notice first. A <code>version.dll</code> that was in the game folder before the install is never replaced.</li>
+<li>That repository has no LICENSE file. Its README says the source is GPLv3, but no source is published.</li>
+<li>It embeds NVIDIA's <code>nvngx_dlssg.dll</code>, which is not relicensed.</li>
+<li>Using it on RTX 30 or RTX 20 circumvents a technical limitation, which section 4.d of the NVIDIA RTX SDKs License forbids for that license's licensees.</li>
+</ul>
+<p>Whether to use it is your decision: <code>install.bat -NoSpoof</code> installs without it, and <code>&lt;game&gt;\ac-dlssg\uninstall.bat</code> removes it again.</p>
+<h2 id="rtx-40-and-mfg-unlocker">RTX 40 and MFG-Unlocker</h2>
+<p>NVIDIA allows DLSS Frame Generation 2X on RTX 40 and enables 3X and 4X (multi frame generation) only on RTX 50. <a href="https://github.com/dashdogy/MFG-Unlocker">MFG-Unlocker</a> by dashdogy lifts that limit on RTX 40 (<a href="https://github.com/flopsy2iqq/ac-dlssg/issues/2">issue 2</a>).</p>
+<ul>
+<li>ac-dlssg does not contain or modify it. On a PC whose NVIDIA GPUs are all RTX 40 (no RTX 30 or RTX 50 next to them), the installer downloads the release asset <code>MFGUnlocker-v1.5.0-hotfix.1.zip</code> of release 1.5.0-hotfix.1 from the author's GitHub on your PC, checks the zip's size and SHA-256 and the SHA-256 of <code>MFGUnlocker.dll</code> in it before it installs anything, and prints this notice first.</li>
+<li>It goes into <code>&lt;game&gt;\ac-dlssg\mfg\version.dll</code>, not next to <code>acs.exe</code>. The bridge loads it from there by full path when it starts, before Streamline: only on an RTX 40, only the pinned file, never next to dlssg_for_sm86, and not with <code>mfg_unlocker=0</code> or <code>enabled=0</code> in <code>ac-dlssg.ini</code>. <code>bridge.log</code> says how long the load took.</li>
+<li>If the download fails or a hash does not match, the installer says so and installs everything else; frame generation then stays at 2X.</li>
+<li>An MFG-Unlocker you installed yourself next to <code>acs.exe</code> is left alone, and the installer then does not add its own copy.</li>
+<li>Another mod's <code>version.dll</code> next to <code>acs.exe</code> is left alone too. When Windows loads it with the game (Windows 10 does), the bridge treats it like a dlssg_for_sm86 build and does not load MFG-Unlocker next to it; the installer warns about that, and <code>bridge.log</code> says so.</li>
+<li>Its code is under the MIT license. It also contains data derived from Intel XeSS, which stays under Intel's terms. It is not an NVIDIA project.</li>
+<li>It patches NVIDIA's DLSS-G code (<code>sl.dlss_g.dll</code>, <code>nvngx_dlssg.dll</code>) in memory; no file on disk is changed. Lifting NVIDIA's RTX 50-only restriction circumvents a technical limitation, which section 4.d of the NVIDIA RTX SDKs License forbids for that license's licensees.</li>
+<li>It has its own menu (Backspace). Leave its frame generation setting on "Follow game", so that the 2X/3X/4X buttons of the AC DLSS-G window decide; they stop at 4X and keep the video memory check.</li>
+<li>The game may take longer to load with it.</li>
+<li>Upstream reports (issues 76 and 84 of MFG-Unlocker) describe video memory that was lost each time frame generation was set up again. Release 1.5.0-hotfix.1 is 1.5.0 plus only that fix (upstream pull request 80), and it is the version the installer pins. An earlier install's 1.5.0 copy is replaced the next time you run <code>install.bat</code>.</li>
+</ul>
+<p>Whether to use it is your decision: <code>install.bat -NoMfgUnlocker</code> installs without it (and removes it again), <code>mfg_unlocker=0</code> in <code>&lt;game&gt;\ac-dlssg\ac-dlssg.ini</code> keeps it from loading, and <code>&lt;game&gt;\ac-dlssg\uninstall.bat</code> removes it.</p>
+<h2 id="nvidia-smooth-motion-rtx-40-and-rtx-50">NVIDIA Smooth Motion (RTX 40 and RTX 50)</h2>
+<p>NVIDIA Smooth Motion is the NVIDIA driver's own frame generation. It takes over Assetto Corsa's window, even when the NVIDIA App shows it off (<a href="https://github.com/flopsy2iqq/ac-dlssg/issues/10">issue 10</a>), and DLSS-G cannot run on top of it. So on a PC with an RTX 40 or RTX 50, the installer turns it off for Assetto Corsa only:</p>
+<ul>
+<li>It reads <strong>Smooth Motion - Enabled APIs</strong> (setting <code>0xB0CC0875</code>, a bit mask: 1 DX12, 2 DX11, 4 Vulkan; not set means all of them) in the NVIDIA driver profile <strong>Assetto Corsa</strong> and in the global profile. When DX11 is among the APIs in effect, it prints a notice and clears the DX11 bit in the <strong>Assetto Corsa</strong> profile, usually from "not set" (7) to 5. The global profile and other games stay as they are. When DX11 is already excluded, it changes nothing.</li>
+<li>Which profile holds <code>acs.exe</code> depends on its folder: NVIDIA's <strong>Assetto Corsa</strong> profile only matches an <code>acs.exe</code> in a folder named <code>assettocorsa</code>, as in every Steam install. In a folder of another name, the driver can give <code>acs.exe</code> the predefined profile of another game that has an <code>acs.exe</code> too (such as <strong>ACS</strong>). The installer leaves that profile alone, since a change there would apply to that game as well, and names it in a warning. To turn Smooth Motion off there anyway, set <strong>Smooth Motion - Enabled APIs</strong> to <strong>5</strong> in that profile with NVIDIA Profile Inspector (see the last point); this then applies to the other game too. A profile you made for <code>acs.exe</code> yourself is changed as usual.</li>
+<li>NVIDIA protects its driver settings, so Windows asks for administrator rights for this one change. The installer's helper <code>&lt;game&gt;\ac-dlssg\ac-dlssg-drs.exe</code> makes it (a small program of this project, without network access). If you decline the prompt, everything else is installed anyway; while Smooth Motion stays on, frame generation stays off, and the AC DLSS-G window says why.</li>
+<li>The install remembers the old value, and <code>uninstall.bat</code> puts it back, but only while the profile still holds the value the installer wrote: a value you changed since stays as it is, and the uninstaller says so.</li>
+<li><code>install.bat -KeepSmoothMotion</code> skips this step and leaves the driver profile alone. A change an earlier install made stays recorded, and <code>uninstall.bat</code> still restores it.</li>
+<li><code>&lt;game&gt;\ac-dlssg\ac-dlssg-drs.exe smooth-motion status</code> shows the setting in both profiles (it only reads, without administrator rights).</li>
+<li>To do it by hand instead, with <a href="https://github.com/Orbmu2k/nvidiaProfileInspector">NVIDIA Profile Inspector</a> (it asks for administrator rights too): choose the profile <strong>Assetto Corsa</strong>, set <strong>Smooth Motion - Enabled APIs</strong> to <strong>5</strong>, click <strong>Apply changes</strong> and restart the game. To undo it there, right-click the setting and choose "Delete user-defined value" (or set it back to the value it had).</li>
+</ul>
+<p>The bridge itself never changes driver settings; only the installer does, with this step.</p>
+</div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wide">
+    <ul>
+      <li><a href="../">ac-dlssg</a></li>
+      <li><a href="../install/">How to install</a></li>
+      <li><a href="../help/">Help</a></li>
+      <li><a href="https://github.com/flopsy2iqq/ac-dlssg/releases">All versions</a></li>
+      <li><a href="https://github.com/flopsy2iqq/ac-dlssg">Source code</a></li>
+      <li><a href="https://www.nexusmods.com/assettocorsa/mods/124">Nexus Mods</a></li>
+      <li><a href="https://www.overtake.gg/downloads/ac-dlssg-dlss-frame-generation-for-assetto-corsa-csp.87821/">OverTake</a></li>
+      <li><a href="https://flopsy2iqq.github.io/sotf-complete/">For Sons Of The Forest: sotf-complete</a></li>
+    </ul>
+    <p>ac-dlssg is free, and every feature stays free. If you want to say thank you: <a href="https://ko-fi.com/flopsy2iq">Ko-fi</a> or <a href="https://www.patreon.com/c/flopsy2iq">Patreon</a>. It is optional.</p>
+    <p>An unofficial project, not affiliated with or endorsed by Kunos Simulazioni, NVIDIA or the makers of Custom Shaders Patch. Assetto Corsa, NVIDIA, GeForce RTX and DLSS are trademarks of their owners. ac-dlssg contains no files of NVIDIA: the installer downloads them from NVIDIA's own release.</p>
+  </div>
+</footer>
+</body>
+</html>

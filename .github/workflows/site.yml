@@ -1,0 +1,24 @@
+# Checks the mod's site: that the pages in docs/ are what site/build.py makes of its
+# templates and the documents, and that no link in them leads nowhere. GitHub Pages
+# publishes docs/ from main by itself.
+name: site
+
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', 'site/**', 'README*.md', '.github/workflows/site.yml']
+  pull_request:
+    paths: ['docs/**', 'site/**', 'README*.md', '.github/workflows/site.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Look the pages over
+        run: python3 site/build.py --check

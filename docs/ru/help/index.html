@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ac-dlssg, справка: нет генерации, шлейфы, тройные мониторы</title>
+<meta name="description" content="Генерация кадров DLSS не включается в Assetto Corsa? Что значат сообщения, шлейфы, рывки, Smooth Motion, тройные мониторы, RTX 20, 30 и 40.">
+<link rel="canonical" href="https://flopsy2iqq.github.io/ac-dlssg/ru/help/">
+<link rel="alternate" hreflang="en" href="https://flopsy2iqq.github.io/ac-dlssg/help/">
+<link rel="alternate" hreflang="ru" href="https://flopsy2iqq.github.io/ac-dlssg/ru/help/">
+<link rel="alternate" hreflang="x-default" href="https://flopsy2iqq.github.io/ac-dlssg/help/">
+<meta name="theme-color" content="#0b0a0c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ac-dlssg">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://flopsy2iqq.github.io/ac-dlssg/ru/help/">
+<meta property="og:title" content="ac-dlssg, справка: нет генерации, шлейфы, тройные мониторы">
+<meta property="og:description" content="Генерация кадров DLSS не включается в Assetto Corsa? Что значат сообщения, шлейфы, рывки, Smooth Motion, тройные мониторы, RTX 20, 30 и 40.">
+<meta property="og:image" content="https://flopsy2iqq.github.io/ac-dlssg/logo/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../logo/ac-dlssg-mark.svg">
+<link rel="icon" type="image/png" href="../../logo/ac-dlssg-mark-512.png">
+<link rel="stylesheet" href="../../site.css?v=68b3197f">
+<script src="../../site.js?v=ace5a091" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ac-dlssg",
+     "item": "https://flopsy2iqq.github.io/ac-dlssg/ru/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Справка",
+     "item": "https://flopsy2iqq.github.io/ac-dlssg/ru/help/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#top">К содержанию</a>
+<header class="bar">
+  <a class="brand" href="../../ru/"><img src="../../logo/ac-dlssg-mark.svg" width="32" height="32" alt="">ac-dlssg</a>
+  <nav aria-label="Страницы">
+    <a href="../../ru/install/">Установка</a>
+    <a href="../../ru/help/" aria-current="page">Справка</a>
+    <a href="../../ru/#questions">Вопросы</a>
+    <a href="https://github.com/flopsy2iqq/ac-dlssg">GitHub</a>
+  </nav>
+  <a class="language" href="../../help/" hreflang="en" lang="en">English</a>
+  <a class="get" href="../../ru/#download">Скачать</a>
+</header>
+<main id="top" class="doc">
+<header class="wide">
+<h1>Справка</h1>
+<div class="lead"><p>Что значат сообщения мода, что с ними делать и чем отличается каждое поколение карт.</p></div>
+</header>
+<div class="wide columns">
+<nav class="contents" aria-label="На этой странице"><ul>
+<li><a href="#как-пользоваться">Как пользоваться</a></li>
+<li><a href="#если-что-то-не-так">Если что-то не так</a></li>
+<li><a href="#ограничения">Ограничения</a></li>
+<li><a href="#тройные-мониторы-экспериментально">Тройные мониторы (экспериментально)</a></li>
+<li><a href="#rtx-20">RTX 20</a></li>
+<li><a href="#про-dlssg_for_sm86">Про dlssg_for_sm86</a></li>
+<li><a href="#rtx-40-и-mfg-unlocker">RTX 40 и MFG-Unlocker</a></li>
+<li><a href="#nvidia-smooth-motion-rtx-40-и-rtx-50">NVIDIA Smooth Motion (RTX 40 и RTX 50)</a></li>
+</ul></nav>
+<div class="text guide">
+<h2 id="как-пользоваться">Как пользоваться</h2>
+<ul>
+<li><strong>Ctrl+F10</strong> включает и выключает генерацию, так удобно сравнить одну и ту же сцену.</li>
+<li>Счётчик FPS в CSP показывает настоящие кадры. Чтобы видеть кадры на экране, нужен внешний счётчик: оверлей NVIDIA (Alt+R), RTSS и т. п.</li>
+<li>Пока CSP делает накопительный скриншот (моушн-шот), генерация кадров сама выключается, чтобы снимок получился как надо; потом она включается снова.</li>
+<li>Настройки лежат в <code>&lt;игра&gt;\ac-dlssg\ac-dlssg.ini</code>: <code>start_with_fg</code>, <code>hotkey</code>, <code>log_level</code>, <code>fg_multiplier</code> (2, 3 или 4; его тоже записывает <strong>Save as default</strong>), <code>fg_vram_headroom_mib</code> и <code>mfg_unlocker</code> (1, по умолчанию, загружает MFG-Unlocker, который установщик положил в <code>ac-dlssg\mfg</code> на RTX 40; 0 оставляет 2X от NVIDIA).
+<ul>
+<li><code>fg_vram_headroom_mib=auto</code> (по умолчанию) это запас видеопамяти сверх того, что нужно генерации, подобранный под видеокарту: без запаса, если бюджет видеопамяти карты меньше 6 ГБ, и 256 МиБ, если больше. С <code>auto</code> генерация включается и тогда, когда для 2X не хватает не больше 128 МиБ (или десятой части нужного, если это больше) и свободна хотя бы половина нужного. Число МиБ вместо <code>auto</code> держит свободным ровно столько и без нехватки генерацию не включает. Если генерацию выключает именно это число, а с <code>auto</code> она бы работала, мод исправляет это сам: сразу переходит на <code>auto</code>, сохраняет <code>fg_vram_headroom_mib=auto</code> в <code>ac-dlssg.ini</code>, а окно пишет "Video memory setting fixed". Перезапуск не нужен.</li>
+<li>При обновлении старый вариант по умолчанию <code>fg_vram_headroom_mib=512</code> или <code>=0</code> (со строкой комментария, которую над ним записал установщик) заменяется на <code>auto</code>; значение, которое вы поставили сами, остаётся.</li>
+</ul></li>
+<li>Окно <strong>AC DLSS-G</strong> (панель приложений CSP, в обоих режимах установки: в игре подведите мышь к правому краю экрана, выедет панель приложений, и нажмите на логотип AC DLSS-G; в первый раз окно открывается само) даёт тот же переключатель, показывает, почему генерация выключена, настоящие и итоговые FPS, время моста на GPU и видеопамять, а кнопка <strong>Save as default</strong> сохраняет текущие переключатели в <code>ac-dlssg.ini</code>.
+<ul>
+<li><strong>2X / 3X / 4X</strong> выбирают, сколько кадров показывается на один настоящий; выбор действует сразу. 3X и 4X нужны видеокарта и драйвер, которые их позволяют: RTX 50, RTX 40 через MFG-Unlocker (неофициально), или RTX 30 и RTX 20 через dlssg_for_sm86, если генерация кадров NVIDIA на них сообщает о поддержке нескольких кадров. Кнопка выше того, что позволяет карта, неактивна, а подсказка при наведении объясняет почему: "NVIDIA enables 3X/4X only on RTX 50" на RTX 40 без MFG-Unlocker, "MFG-Unlocker is loaded but did not unlock 3X/4X", если он не сработал, "not supported by this GPU/driver" в остальных случаях. Под кнопками написано, когда используется меньший множитель и почему (предел карты или нехватка видеопамяти для большего).</li>
+<li>Строка видеокарты в разделе Details пишет ", RTX 40 via MFG-Unlocker (unofficial)", когда MFG-Unlocker открыл 3X/4X, и ", MFG-Unlocker loaded but did not unlock", когда Streamline по-прежнему разрешает только 2X.</li>
+<li>Под строкой видеопамяти оранжевым пишется "video memory is tight ... frame generation on anyway", если мост включил генерацию почти без запаса памяти. Если он держит её выключенной, строка состояния пишет "Off: not enough video memory ... lower CSP texture quality, shadows or the render resolution".</li>
+<li>После <strong>Save as default</strong> окно пишет <strong>Restart the game to apply</strong>: сохранённые переключатели будут при следующем запуске игры (в текущей сессии они уже действуют).</li>
+</ul></li>
+</ul>
+<h2 id="если-что-то-не-так">Если что-то не так</h2>
+<ul>
+<li><strong>При установке «download of ... failed» (или «remote server error»).</strong> Не удалась загрузка с GitHub. В сообщении есть адрес: откройте его в браузере, он сохранит файл, который назван в сообщении (например, <code>streamline-sdk-v2.14.1.zip</code>), положите этот файл рядом с <code>install.bat</code> и запустите <code>install.bat</code> ещё раз. Установщик возьмёт его вместо загрузки и проверит так же (размер, SHA-256 и подписи NVIDIA); файл, который не совпадает, он не примет.</li>
+<li><strong>Игра запускается, но FPS не меняется.</strong> Посмотрите <code>&lt;игра&gt;\ac-dlssg\logs\bridge.log</code>. Строка <code>fg: DLSS-G on</code> значит, что генерация работает. Строки <code>fg: frame without DLSS-G: &lt;причина&gt;</code> или <code>DLSS-G is not supported on this adapter (...)</code> объясняют, почему нет.</li>
+<li><strong>"Not enough video memory" в окне.</strong> Генерации нужно столько памяти, сколько написано в окне. Снизьте в CSP качество текстур, теней или разрешение рендера; мост проверяет снова каждые 60 кадров и включает генерацию, когда памяти хватает.</li>
+<li><strong>Рывки или плохой 1% low при генерации на мониторе с G-Sync или FreeSync.</strong> Так бывает, когда кадров на экране больше, чем герц у монитора, а VSync выключен (например, 2X при 83 настоящих кадрах, то есть 166, на мониторе 144 Гц). Включите: Панель управления NVIDIA &gt; Управление параметрами 3D &gt; Программные настройки &gt; Assetto Corsa (<code>acs.exe</code>): <strong>Вертикальный синхроимпульс = Вкл.</strong>, G-Sync оставьте включённым. Reflex тогда сам держит кадры чуть ниже частоты монитора, так NVIDIA и советует настраивать генерацию кадров (<a href="https://github.com/flopsy2iqq/ac-dlssg/issues/3">issue 3</a>).</li>
+<li><strong>RTX 40: окно пишет "MFG-Unlocker loaded but did not unlock".</strong> Streamline по-прежнему разрешает только 2X. В <code>bridge.log</code> есть строка <code>fg: DLSS-G provider: &lt;путь&gt;, version &lt;версия&gt;</code>: MFG-Unlocker правит только те версии провайдера, которые знает, а настройка в приложении NVIDIA может подставить другую. Собственный лог MFG-Unlocker лежит в <code>%TEMP%\RTXMFG-acs-&lt;id&gt;.log</code>; <code>collect-logs.bat</code> его тоже собирает.</li>
+<li><strong>Шлейф ночью или за фарами:</strong> поставьте в CSP пресет DLSS <strong>M</strong> (Content Manager: Настройки, Custom Shaders Patch, ADJUSTMENTS, Upscaling, DLSS preset). На тестовом ПК стоит M.</li>
+<li><strong>В окне "NVIDIA Smooth Motion ... is active for Assetto Corsa"</strong> (RTX 40 и RTX 50, <a href="https://github.com/flopsy2iqq/ac-dlssg/issues/10">issue 10</a>). Smooth Motion это собственная генерация кадров драйвера NVIDIA. Она может захватить Assetto Corsa, даже когда приложение NVIDIA показывает её выключенной, а поверх неё DLSS-G работать не может, поэтому мост пропускает игру. Запустите <code>install.bat</code> ещё раз и подтвердите запрос Windows: он выключит Smooth Motion для Assetto Corsa (<a href="#nvidia-smooth-motion-rtx-40-и-rtx-50">см. выше</a>); затем перезапустите игру. Вручную это делается в <a href="https://github.com/Orbmu2k/nvidiaProfileInspector">NVIDIA Profile Inspector</a> (он просит права администратора): выберите профиль <strong>Assetto Corsa</strong>, поставьте <strong>Smooth Motion - Enabled APIs</strong> (настройка <code>0xB0CC0875</code>) в <strong>5</strong>: это снимает бит DX11 (2) и оставляет DX12 и Vulkan. Нажмите <strong>Apply changes</strong> и перезапустите игру. Если окно пишет то же самое, проверьте ещё глобальный профиль (<strong>_GLOBAL_DRIVER_PROFILE</strong>) и поставьте там то же значение.</li>
+<li><strong>В окне "NVIDIA Smooth Motion ... is on for AC", хотя <code>install.bat</code> её выключил.</strong> Тогда окно называет профиль и следующий шаг. "... though the profile "Assetto Corsa" keeps DX11 out" значит, что профиль игры уже исключает DX11 и <code>install.bat</code> там больше нечего делать: в NVIDIA Profile Inspector поставьте <strong>Smooth Motion - Enabled APIs</strong> в <strong>5</strong> ещё и в глобальном профиле (<strong>_GLOBAL_DRIVER_PROFILE</strong>, он же "Base Profile"), нажмите <strong>Apply changes</strong> и перезапустите игру. "acs.exe gets another game's NVIDIA profile" значит, что игра лежит не в папке с именем <code>assettocorsa</code>, а такой профиль установщик не трогает (<a href="#nvidia-smooth-motion-rtx-40-и-rtx-50">см. выше</a>): поставьте то же значение в профиле, который называет окно.</li>
+<li><strong>VR</strong> не поддерживается и не планируется. Генерация кадров работает в цепочке, которая показывает игру на мониторе, а шлем получает кадры от SteamVR, рантайма Oculus или OpenXR, и они сами их выдают и перепроецируют; NVIDIA не поддерживает DLSS Frame Generation в VR. Если Assetto Corsa запущена в режиме OpenVR, Oculus или OpenXR, ac-dlssg сам выключается. Для плавности в VR используйте синтез кадров самого рантайма: SteamVR Motion Smoothing, Meta ASW (в CSP: Display mode: VR, Use ASW 2.0) или перепроекцию вашего рантайма OpenXR.</li>
+<li><strong>Нейронный рендеринг:</strong> встроенный в CSP Neural Rendering работает вместе с ac-dlssg. Сторонние аддоны ReShade <strong>DLSS 5 Bridge</strong> (<code>dlss5-bridge.addon64</code>) и <strong>RenoDX DLSS5</strong> (<code>renodx-dlss5.addon64</code>) пока не могут работать вместе с ac-dlssg: DLSS 5 Bridge подменяет вызов DLSS у CSP, генерация не получает глубину и векторы движения, а перехватывают они одни и те же функции NVIDIA. Пока один из них загружен, мост пропускает игру, и окно так и пишет. Используйте вместо них встроенный в CSP Neural Rendering или уберите аддон (или снимите его галочку на вкладке Add-ons в ReShade), чтобы работала генерация кадров.</li>
+<li><strong>Предупреждения Streamline</strong> (строки <code>sl:</code> в <code>bridge.log</code> и <code>sl.log</code>): <code>slDLSSGGetState must be synchronized with the present thread</code> и <code>Invalid backbuffer resource extent</code> один раз при запуске, а <code>Couldn&#x27;t lock the mutex on async present</code> или <code>Out of order frame</code> сразу после выключения генерации безвредны. Они бывают на любом драйвере, в рабочих логах тоже.</li>
+<li><strong>"Bridge and window versions differ" в окне.</strong> Мост и приложение AC DLSS-G из разных релизов. Закройте игру и запустите <code>install.bat</code> одного релиза ещё раз.</li>
+<li><strong>Игра вылетает или не запускается.</strong> Сначала дважды щёлкните <code>&lt;игра&gt;\ac-dlssg\collect-logs.bat</code> и сохраните zip (см. следующий пункт), затем запустите <code>&lt;игра&gt;\ac-dlssg\uninstall.bat</code>, игра вернётся в прежнее состояние. Zip останется в <code>&lt;игра&gt;\ac-dlssg</code>.</li>
+<li><strong>Сообщить о проблеме:</strong> после закрытия игры дважды щёлкните <code>&lt;игра&gt;\ac-dlssg\collect-logs.bat</code>. Он только читает файлы и кладёт один zip в <code>&lt;игра&gt;\ac-dlssg</code>; полный путь к нему окно пишет в конце. Приложите этот zip к <a href="https://github.com/flopsy2iqq/ac-dlssg/issues">issue на GitHub</a>.</li>
+</ul>
+<h2 id="ограничения">Ограничения</h2>
+<ul>
+<li>3X и 4X работают только там, где их позволяют видеокарта и драйвер (RTX 50, RTX 40 через MFG-Unlocker, или RTX 30 и RTX 20 через dlssg_for_sm86); в остальных случаях мост использует 2X и пишет об этом в окне.</li>
+<li>MFG-Unlocker на RTX 40 автор ac-dlssg не проверял, у него нет карты RTX 40; напишите, как он у вас работает.</li>
+<li>Окна приложений CSP и интерфейс на экране при быстром движении могут давать мелкие артефакты. Буфер без интерфейса запланирован.</li>
+<li>Не поддерживаются: VR (мост сам выключается), тройные мониторы (экспериментально, включаются переключателем, см. <a href="#тройные-мониторы-экспериментально">Тройные мониторы (экспериментально)</a>), HDR, MSAA, <code>EXCLUSIVE_FULLSCREEN=1</code>, <code>OLD_SWAPCHAIN=1</code>, вывод с чёрными полосами.</li>
+<li>Другие апскейлеры CSP (FSR, XeSS) не дают данных, которые нужны генерации кадров.</li>
+</ul>
+<h2 id="тройные-мониторы-экспериментально">Тройные мониторы (экспериментально)</h2>
+<p>В режиме тройных мониторов Assetto Corsa CSP рисует все три экрана в одном кадре, одним вызовом DLSS. Генерация кадров может работать с этим кадром как с одним экраном, это включается переключателем. Подходят ровно стоящие экраны, а начиная с 1.3.1 и боковые экраны, повёрнутые к вам на одинаковый угол. Добавьте в конец <code>&lt;game&gt;\ac-dlssg\ac-dlssg.ini</code> две строки:</p>
+<pre><code>[experimental]
+triple_fg=1</code></pre>
+<ul>
+<li>DLSS в CSP требует Extra FX, а он в тройном режиме по умолчанию выключен: в Content Manager откройте Настройки, Custom Shaders Patch, EXTRA FX, включите его и включите "Allow in triple or other multi-view modes".</li>
+<li>В виде из кокпита приложение CSP берёт камеру из раскладки тройных экранов CSP; в виде от третьего лица всё окно один вид и работает как один экран.</li>
+<li><strong>Повёрнутые боковые экраны:</strong> камера среднего экрана берётся для всего кадра, поэтому на боковых возможны артефакты. Тестер с тремя экранами 1440p под 35 градусов и RTX 5080 их не увидел ни в 2X, ни в 3X, ни в 4X (<a href="https://github.com/flopsy2iqq/ac-dlssg/issues/14">issue 14</a>).</li>
+<li><strong>Несимметричная раскладка</strong> (боковые экраны разного размера или под разными углами): генерация кадров выключена, и окно пишет "triple screens: frame generation needs symmetric side screens (the same size, turned by the same angle)". Небольшие расхождения из-за измерений вручную не мешают.</li>
+<li>Окно пишет "Experimental: triple-screen frame generation." Пожалуйста, напишите, как оно работает, в <a href="https://github.com/flopsy2iqq/ac-dlssg/issues">issue на GitHub</a>, с разрешением мониторов и zip от <code>&lt;game&gt;\ac-dlssg\collect-logs.bat</code>.</li>
+</ul>
+<p>Без переключателя тройной режим, как и раньше, выключен, а окно называет переключатель.</p>
+<h2 id="rtx-20">RTX 20</h2>
+<p>Начиная с версии 0.3.1 dlssg_for_sm86 запускает генерацию кадров DLSS и на RTX 20 (Turing): 2060, 2070 и 2080, в том числе Super, Ti и ноутбучных, а также на TITAN RTX и Quadro RTX. В его README сказано, что RTX 20 использует тот же стандартный <code>dlssg_sm86.ini</code>, что и RTX 30, а автор проверял 0.3.x на RTX 2080 Ti. Поэтому установщик ставит dlssg_for_sm86 на RTX 20 так же, как на RTX 30, а окно AC DLSS-G пишет "RTX 20 via dlssg_for_sm86 (experimental)".</p>
+<p>Тестер подтвердил работу на RTX 2070 SUPER: 52 настоящих fps стали 104 на 2X, 43 стали 130 на 3X и 39 стали 156 на 4X, без фризов и вылетов. Спасибо всем, кто откликнулся, и владельцу ноутбука с RTX 2050, который запускал на этом чипе Ampere 2X, 3X и 4X сначала на своей тестовой сборке, а потом на тестовой сборке 1.2.0. Тестеров теперь хватает, поэтому новые issue «RTX 20 tester» создавать не нужно.</p>
+<ul>
+<li><strong>Какие карты:</strong> чип Turing с тензорными ядрами, в названии которого есть RTX. Установщик различает их по PCI ID устройства и по названию, которое сообщает Windows. У GTX 16 (в том числе собранных на чипе RTX 2060, как некоторые GTX 1660 SUPER и GTX 1650), MX и T-серии нет тензорных ядер и нет DLSS; установщик так и пишет и dlssg_for_sm86 туда не ставит. Запускайте установщик с установленным драйвером NVIDIA: без него Windows называет карту "Microsoft Basic Display Adapter", и установщик dlssg_for_sm86 не ставит, а пишет, что нужно установить драйвер и снова запустить <code>install.bat</code>.</li>
+<li><strong>Что нужно:</strong> Windows 10 (2004 или новее) или 11 с включённым аппаратным планированием GPU, Assetto Corsa с preview-версией CSP 0.3.0 и включённым DLSS, драйвер NVIDIA R580 или новее.</li>
+<li><strong>Множители:</strong> 3X и 4X появляются, только если генерация кадров NVIDIA на этой карте сообщает о поддержке нескольких кадров; мост никогда не идёт выше того, что позволяет Streamline, и выше 4X.</li>
+<li><strong>Если не работает:</strong> создайте issue и приложите zip из <code>ac-dlssg\collect-logs.bat</code>. <code>ac-dlssg\uninstall.bat</code> возвращает папку игры как было.</li>
+</ul>
+<h2 id="про-dlssg_for_sm86">Про dlssg_for_sm86</h2>
+<p>NVIDIA разрешает DLSS-G только на RTX 40 и новее. Сторонний <a href="https://github.com/sdli1995/dlssg_for_sm86">dlssg_for_sm86</a> от sdli1995 (с работой Coldwood1026 для RTX 20) снимает это ограничение на RTX 30 (и на RTX 2050, это тоже чип Ampere), а начиная с версии 0.3.1 и на RTX 20 (подтверждено на RTX 2070 SUPER, см. <a href="#rtx-20">RTX 20</a>). Автор согласен, что этот проект ссылается на него.</p>
+<ul>
+<li>ac-dlssg его не содержит и не меняет. На RTX 30, RTX 2050 или RTX 20 установщик скачивает на ваш ПК ровно <code>version.dll</code> и <code>dlssg_sm86.ini</code> версии 0.3.5 (коммит <code>9621db5</code>) из репозитория автора, до установки проверяет их git-хеши (и SHA-256 <code>version.dll</code>) и сначала выводит это предупреждение. <code>version.dll</code>, который лежал в папке игры до установки, он никогда не заменяет.</li>
+<li>У того репозитория нет файла LICENSE. В README сказано, что исходники под GPLv3, но они не опубликованы.</li>
+<li>Он содержит <code>nvngx_dlssg.dll</code> от NVIDIA, лицензия на который не менялась.</li>
+<li>Его использование на RTX 30 или RTX 20 обходит техническое ограничение, что запрещает пункт 4.d лицензии NVIDIA RTX SDKs для её лицензиатов.</li>
+</ul>
+<p>Ставить его или нет, решаете вы: <code>install.bat -NoSpoof</code> ставит без него, а <code>&lt;игра&gt;\ac-dlssg\uninstall.bat</code> его убирает.</p>
+<h2 id="rtx-40-и-mfg-unlocker">RTX 40 и MFG-Unlocker</h2>
+<p>NVIDIA разрешает на RTX 40 генерацию кадров только 2X, а 3X и 4X (генерацию нескольких кадров) включает лишь на RTX 50. <a href="https://github.com/dashdogy/MFG-Unlocker">MFG-Unlocker</a> от dashdogy снимает это ограничение на RTX 40 (<a href="https://github.com/flopsy2iqq/ac-dlssg/issues/2">issue 2</a>).</p>
+<ul>
+<li>ac-dlssg его не содержит и не меняет. На ПК, где все видеокарты NVIDIA из серии RTX 40 (рядом нет RTX 30 или RTX 50), установщик скачивает на ваш ПК файл релиза <code>MFGUnlocker-v1.5.0-hotfix.1.zip</code> версии 1.5.0-hotfix.1 с GitHub автора, до установки проверяет размер и SHA-256 архива и SHA-256 <code>MFGUnlocker.dll</code> в нём и сначала выводит это предупреждение.</li>
+<li>Он кладёт его в <code>&lt;игра&gt;\ac-dlssg\mfg\version.dll</code>, а не рядом с <code>acs.exe</code>. Мост загружает его оттуда по полному пути при запуске, до Streamline: только на RTX 40, только закреплённый файл, никогда вместе с dlssg_for_sm86 и не при <code>mfg_unlocker=0</code> или <code>enabled=0</code> в <code>ac-dlssg.ini</code>. В <code>bridge.log</code> написано, сколько заняла загрузка.</li>
+<li>Если скачать не удалось или хеш не совпал, установщик пишет об этом и ставит всё остальное; генерация тогда остаётся в 2X.</li>
+<li>MFG-Unlocker, который вы сами поставили рядом с <code>acs.exe</code>, остаётся как есть, и установщик тогда свою копию не добавляет.</li>
+<li><code>version.dll</code> другого мода рядом с <code>acs.exe</code> тоже остаётся как есть. Если Windows загружает его вместе с игрой (Windows 10 загружает), мост считает его сборкой dlssg_for_sm86 и MFG-Unlocker рядом с ним не загружает; установщик об этом предупреждает, и это написано в <code>bridge.log</code>.</li>
+<li>Его код под лицензией MIT. В нём есть и данные, полученные из Intel XeSS, на них остаются условия Intel. Это не проект NVIDIA.</li>
+<li>Он правит код DLSS-G от NVIDIA (<code>sl.dlss_g.dll</code>, <code>nvngx_dlssg.dll</code>) в памяти; файлы на диске не меняются. Снятие ограничения NVIDIA «только RTX 50» обходит техническое ограничение, что запрещает пункт 4.d лицензии NVIDIA RTX SDKs для её лицензиатов.</li>
+<li>У него своё меню (Backspace). Оставьте там генерацию кадров на "Follow game", чтобы решали кнопки 2X/3X/4X в окне AC DLSS-G; они не выходят за 4X и учитывают проверку видеопамяти.</li>
+<li>С ним игра может дольше загружаться.</li>
+<li>В трекере MFG-Unlocker (issues 76 и 84) описана видеопамять, которая терялась при каждой новой настройке генерации кадров. Версия 1.5.0-hotfix.1 — это 1.5.0 плюс только это исправление (pull request 80 автора), и именно её закрепляет установщик. Копию 1.5.0 от прошлой установки он заменит при следующем запуске <code>install.bat</code>.</li>
+</ul>
+<p>Ставить его или нет, решаете вы: <code>install.bat -NoMfgUnlocker</code> ставит без него (и убирает его), <code>mfg_unlocker=0</code> в <code>&lt;игра&gt;\ac-dlssg\ac-dlssg.ini</code> не даёт ему загружаться, а <code>&lt;игра&gt;\ac-dlssg\uninstall.bat</code> его удаляет.</p>
+<h2 id="nvidia-smooth-motion-rtx-40-и-rtx-50">NVIDIA Smooth Motion (RTX 40 и RTX 50)</h2>
+<p>NVIDIA Smooth Motion это собственная генерация кадров драйвера NVIDIA. Она захватывает окно Assetto Corsa, даже когда приложение NVIDIA показывает её выключенной (<a href="https://github.com/flopsy2iqq/ac-dlssg/issues/10">issue 10</a>), а поверх неё DLSS-G работать не может. Поэтому на ПК с RTX 40 или RTX 50 установщик выключает её, и только для Assetto Corsa:</p>
+<ul>
+<li>Он читает <strong>Smooth Motion - Enabled APIs</strong> (настройка <code>0xB0CC0875</code>, битовая маска: 1 DX12, 2 DX11, 4 Vulkan; если настройки нет, разрешены все) в профиле драйвера NVIDIA <strong>Assetto Corsa</strong> и в глобальном профиле. Если среди действующих API есть DX11, он пишет уведомление и снимает бит DX11 в профиле <strong>Assetto Corsa</strong>, обычно с «не задано» (7) на 5. Глобальный профиль и другие игры не меняются. Если DX11 уже исключён, он ничего не меняет.</li>
+<li>Какой профиль достаётся <code>acs.exe</code>, зависит от его папки: профиль NVIDIA <strong>Assetto Corsa</strong> подходит только к <code>acs.exe</code> в папке с именем <code>assettocorsa</code>, как в любой установке из Steam. В папке с другим именем драйвер может дать <code>acs.exe</code> готовый профиль другой игры, у которой тоже есть <code>acs.exe</code> (например, <strong>ACS</strong>). Такой профиль установщик не трогает, ведь изменение подействовало бы и на ту игру, и называет его в предупреждении. Чтобы всё же выключить там Smooth Motion, поставьте в этом профиле <strong>Smooth Motion - Enabled APIs</strong> в <strong>5</strong> через NVIDIA Profile Inspector (см. последний пункт); это подействует и на другую игру. Профиль, который вы сами сделали для <code>acs.exe</code>, меняется как обычно.</li>
+<li>Настройки драйвера NVIDIA защищены, поэтому Windows просит права администратора для этой одной настройки. Меняет её помощник установщика <code>&lt;game&gt;\ac-dlssg\ac-dlssg-drs.exe</code> (маленькая программа этого проекта, без выхода в сеть). Если отказаться, всё остальное всё равно установится; пока Smooth Motion включён, генерация кадров не запустится, и окно AC DLSS-G скажет почему.</li>
+<li>Установка запоминает прежнее значение, а <code>uninstall.bat</code> возвращает его, но только пока в профиле стоит значение, которое записал установщик: если вы с тех пор сами его меняли, оно остаётся как есть, и удаление так и пишет.</li>
+<li><code>install.bat -KeepSmoothMotion</code> пропускает этот шаг и не трогает профиль драйвера. Изменение, которое сделала прошлая установка, остаётся записанным, и <code>uninstall.bat</code> всё равно его вернёт.</li>
+<li><code>&lt;game&gt;\ac-dlssg\ac-dlssg-drs.exe smooth-motion status</code> показывает настройку в обоих профилях (только читает, без прав администратора).</li>
+<li>Вручную то же самое делается в <a href="https://github.com/Orbmu2k/nvidiaProfileInspector">NVIDIA Profile Inspector</a> (он тоже просит права администратора): выберите профиль <strong>Assetto Corsa</strong>, поставьте <strong>Smooth Motion - Enabled APIs</strong> в <strong>5</strong>, нажмите <strong>Apply changes</strong> и перезапустите игру. Чтобы вернуть, щёлкните настройку правой кнопкой и выберите "Delete user-defined value" (или поставьте прежнее значение).</li>
+</ul>
+<p>Сам мост настройки драйвера никогда не меняет; это делает только установщик, этим шагом.</p>
+</div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wide">
+    <ul>
+      <li><a href="../../ru/">ac-dlssg</a></li>
+      <li><a href="../../ru/install/">Как установить</a></li>
+      <li><a href="../../ru/help/">Справка</a></li>
+      <li><a href="https://github.com/flopsy2iqq/ac-dlssg/releases">Все версии</a></li>
+      <li><a href="https://github.com/flopsy2iqq/ac-dlssg">Исходный код</a></li>
+      <li><a href="https://www.nexusmods.com/assettocorsa/mods/124">Nexus Mods</a></li>
+      <li><a href="https://www.overtake.gg/downloads/ac-dlssg-dlss-frame-generation-for-assetto-corsa-csp.87821/">OverTake</a></li>
+      <li><a href="https://flopsy2iqq.github.io/sotf-complete/ru/">Для Sons Of The Forest: sotf-complete</a></li>
+    </ul>
+    <p>ac-dlssg бесплатный, и все функции останутся бесплатными. Если хочется сказать спасибо: <a href="https://ko-fi.com/flopsy2iq">Ko-fi</a> или <a href="https://www.patreon.com/c/flopsy2iq">Patreon</a>. Это по желанию.</p>
+    <p>Неофициальный проект: он не связан с Kunos Simulazioni, NVIDIA и авторами Custom Shaders Patch и не одобрен ими. Assetto Corsa, NVIDIA, GeForce RTX и DLSS являются товарными знаками своих владельцев. В ac-dlssg нет файлов NVIDIA: установщик скачивает их из выпуска самой NVIDIA.</p>
+  </div>
+</footer>
+</body>
+</html>

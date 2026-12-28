@@ -1,0 +1,26 @@
+? The frame rate did not change. Why?||Частота кадров не изменилась. Почему?
+CSP's own counter shows only the real frames. Look at the NVIDIA overlay (Alt+R), or open the AC DLSS-G window in the game: it shows both numbers, and if frame generation is off, it says why. The usual reasons are that CSP's DLSS is off or MSAA is on.||Свой счётчик CSP показывает только настоящие кадры. Посмотрите на оверлей NVIDIA (Alt+R) или откройте в игре окно AC DLSS-G: там оба числа, а если генерация выключена, написано почему. Чаще всего выключен DLSS в CSP или включён MSAA.
+
+? Do I need an RTX 40 or RTX 50?||Нужна ли RTX 40 или RTX 50?
+No. RTX 20 and RTX 30 work too, laptops included, through dlssg_for_sm86, which the installer downloads from its author. GTX cards have no DLSS and cannot do it.||Нет. RTX 20 и RTX 30 тоже подходят, и ноутбуки, через dlssg_for_sm86, который установщик скачивает у его автора. У карт GTX нет DLSS, на них не получится.
+
+? Which CSP do I need?||Какой нужен CSP?
+A preview build, 0.3.0-preview or newer, with Extra FX and DLSS turned on. CSP's author offers preview builds on Patreon. FSR and XeSS in CSP do not give frame generation what it needs.||Preview-сборка, 0.3.0-preview или новее, со включёнными Extra FX и DLSS. Preview-сборки автор CSP выкладывает на Patreon. FSR и XeSS в CSP не дают генерации кадров того, что ей нужно.
+
+? Does it work in VR?||Работает ли в VR?
+No, and it is not planned. A headset gets its frames from SteamVR, Oculus or OpenXR and not from the window on the monitor. ac-dlssg switches itself off in VR; use the frame synthesis of your headset instead.||Нет, и это не планируется. Шлем получает кадры от SteamVR, Oculus или OpenXR, а не из окна на мониторе. В VR ac-dlssg выключается сам; пользуйтесь синтезом кадров самого шлема.
+
+? Does it work with triple screens?||Работает ли с тремя мониторами?
+Yes, as an experiment behind a switch: flat screens, or side screens turned by the same angle. <a href="%help%#triple-screens-experimental">How to turn it on</a>||Да, как эксперимент за переключателем: плоский ряд или боковые мониторы, повёрнутые на один угол. <a href="%help%#тройные-мониторы-экспериментально">Как включить</a>
+
+? I see ghosting. What helps?||Вижу шлейфы. Что поможет?
+With DLAA, untick FXAA and keep post-processing on. At night or behind lights, set CSP's DLSS preset to M.||С DLAA снимите галочку FXAA и оставьте постобработку. Ночью или за фонарями поставьте в CSP пресет DLSS M.
+
+? It stutters on my G-Sync or FreeSync monitor.||На мониторе с G-Sync или FreeSync игра дёргается.
+That happens when more frames come than the monitor can show. In the NVIDIA Control Panel set Vertical sync to On for Assetto Corsa and keep G-Sync on.||Так бывает, когда кадров приходит больше, чем монитор может показать. В панели NVIDIA включите вертикальную синхронизацию для Assetto Corsa и оставьте G-Sync.
+
+? Do I need ReShade?||Нужен ли ReShade?
+No. If you use ReShade 6.8 or newer with add-on support, ac-dlssg loads through it, and the installer picks the right way by itself.||Нет. Если у вас стоит ReShade 6.8 или новее с поддержкой дополнений, ac-dlssg загрузится через него; установщик сам выберет способ.
+
+? How do I remove it?||Как его удалить?
+Open the folder <code>ac-dlssg</code> in the game folder and double-click <code>uninstall.bat</code>. It restores every file the installer changed.||Откройте папку <code>ac-dlssg</code> в папке игры и дважды щёлкните <code>uninstall.bat</code>. Он вернёт каждый файл, который менял установщик.
