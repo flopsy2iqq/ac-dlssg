@@ -196,6 +196,7 @@ def frame(lang, page, title, description, body, data, extra=""):
     home = link(lang, page, "home")
     alternates = "\n".join(f'<link rel="alternate" hreflang="{h}" href="{url(l)}">' for h, l in (("en", "en"), ("ru", "ru"), ("x-default", "en")))
     current = lambda p: ' aria-current="page"' if p == page else ""
+    here = lambda p: '<i class="here"></i>' if p == page else ""
     return say(f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -218,9 +219,11 @@ def frame(lang, page, title, description, body, data, extra=""):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="{root}logo/ac-dlssg-mark.svg">
 <link rel="icon" type="image/png" href="{root}logo/ac-dlssg-mark-512.png">
+<style>@media (prefers-reduced-motion: no-preference) {{ @view-transition {{ navigation: auto; }} }}</style>
 <link rel="stylesheet" href="{root}site.css?v={style}">
 <script src="{root}site.js?v={script}" defer></script>
-{extra}<script type="application/ld+json">
+{extra}<script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":"{urlsplit(BASE).path}*"}},"eagerness":"moderate"}}]}}</script>
+<script type="application/ld+json">
 {json.dumps({"@context": "https://schema.org", "@graph": data}, ensure_ascii=False, indent=1).replace("</", "<" + chr(92) + "/")}
 </script>
 </head>
@@ -229,14 +232,14 @@ def frame(lang, page, title, description, body, data, extra=""):
 <header class="bar">
   <a class="brand" href="{home}"><img src="{root}logo/ac-dlssg-mark.svg" width="32" height="32" alt="">ac-dlssg</a>
   <nav aria-label="[[Pages||Страницы]]">
-    <a href="{link(lang, page, "install")}"{current("install")}>[[Install||Установка]]</a>
-    <a href="{link(lang, page, "help")}"{current("help")}>[[Help||Справка]]</a>
+    <a href="{link(lang, page, "install")}"{current("install")}>[[Install||Установка]]{here("install")}</a>
+    <a href="{link(lang, page, "help")}"{current("help")}>[[Help||Справка]]{here("help")}</a>
     <a href="{home if page != "home" else ""}#questions">[[Questions||Вопросы]]</a>
     <a href="{REPO}">GitHub</a>
   </nav>
   <a class="language" href="{root + path_of(other, page) or "./"}" hreflang="{other}" lang="{other}">{"Русский" if other == "ru" else "English"}</a>
   <a class="get" href="{home if page != "home" else ""}#download">[[Download||Скачать]]</a>
-</header>
+<i class="read" aria-hidden="true"></i></header>
 """, lang) + body + say(f"""
 <footer class="foot">
   <div class="wide">
@@ -266,7 +269,7 @@ def crumbs(lang, page, name):
 
 
 def software(lang, release, description):
-    return {"@type": "SoftwareApplication", "@id": BASE + "#mod", "name": "ac-dlssg", "alternateName": ["AC DLSS-G", "Assetto Corsa DLSS Frame Generation"], "description": description, "url": BASE + path_of(lang, "home"),
+    return {"@type": "SoftwareApplication", "@id": BASE + "#mod", "name": "ac-dlssg", "alternateName": ["AC DLSSG", "AC DLSS-G", "Assetto Corsa DLSS Frame Generation"], "description": description, "url": BASE + path_of(lang, "home"),
             "applicationCategory": "GameApplication", "applicationSubCategory": pair("Game mod||Мод для игры", lang), "operatingSystem": "Windows 10, Windows 11", "softwareVersion": release["version"], "datePublished": "2026-09-29", "dateModified": release["published"],
             "downloadUrl": f"{REPO}/releases/download/v{release['version']}/{release['file']['name']}", "fileSize": f"{release['file']['size'] / 1e6:.1f} MB", "softwareRequirements": "Assetto Corsa, Custom Shaders Patch 0.3.0-preview, NVIDIA GeForce RTX",
             "releaseNotes": f"{REPO}/releases/tag/v{release['version']}", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
@@ -301,7 +304,7 @@ def build():
         title = pair("ac-dlssg: DLSS Frame Generation mod for Assetto Corsa||ac-dlssg: генерация кадров DLSS для Assetto Corsa", lang)
         text = pair("Free mod that adds NVIDIA DLSS Frame Generation 2X, 3X and 4X to Assetto Corsa with CSP, on RTX 20, 30, 40 and 50. In our test 41 fps became 160.||"
                     "Бесплатный мод: NVIDIA DLSS Frame Generation 2X, 3X и 4X в Assetto Corsa с CSP, на RTX 20, 30, 40 и 50. В нашем тесте 41 кадр превратился в 160.", lang)
-        data = [software(lang, release, text), {"@type": "WebSite", "name": "ac-dlssg", "url": BASE + path_of(lang, "home"), "inLanguage": lang},
+        data = [software(lang, release, text), {"@type": "WebSite", "name": "ac-dlssg", "alternateName": ["AC DLSSG", "AC DLSS-G"], "url": BASE + path_of(lang, "home"), "inLanguage": lang},
                 {"@type": "FAQPage", "inLanguage": lang, "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in asked]}]
         out[path_of(lang, "home") + "index.html"] = frame(lang, "home", title, text, fill(read(SITE / "home.html"), lang, values), data)
 

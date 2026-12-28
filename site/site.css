@@ -16,7 +16,10 @@
   --gap: clamp(1.25rem, 4vw, 4rem);
   --edge: max(var(--gap), (100% - 72rem) / 2);
   --bar: 3.75rem;
+  --out: cubic-bezier(.16, .84, .3, 1);   /* things that arrive: fast in, late on the brakes */
+  --drive: cubic-bezier(.6, 0, .25, 1);   /* things that cross the screen */
 }
+@property --x { syntax: "<length-percentage>"; inherits: true; initial-value: 66%; }  /* so that the stripes can glide */
 * { box-sizing: border-box; margin: 0; }
 html { scroll-padding-top: calc(var(--bar) + 1.5rem); }
 html:focus-within { scroll-behavior: smooth; }
@@ -45,7 +48,11 @@ h2 { font-size: clamp(1.875rem, 3.8vw, 3.5rem); letter-spacing: -.01em; }
 /* ---- The bar */
 .bar { position: sticky; z-index: 20; top: 0; display: flex; align-items: center; gap: 1.75rem; min-height: var(--bar); padding: 0 var(--edge); background: var(--night); color: #fff; }
 .bar a { padding: .5rem 0; text-decoration: none; }
-.bar a:hover, .bar a[aria-current] { color: #fff; text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; }
+.bar nav a { position: relative; }
+.bar a[aria-current]:hover { text-decoration: none; }
+.here { position: absolute; left: 0; right: 0; bottom: .3rem; height: 4px; transform: skewX(-20deg); background: var(--red); view-transition-name: here; }
+.read { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--red); transform: scaleX(0); transform-origin: 0 0; }
+.bar a:not([aria-current]):hover { color: #fff; text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; }
 .brand { display: flex; align-items: center; gap: .5rem; font-size: 1.375rem; font-weight: 700; }
 .bar .brand:hover { text-decoration: none; }
 .bar nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-right: auto; }
@@ -54,7 +61,9 @@ h2 { font-size: clamp(1.875rem, 3.8vw, 3.5rem); letter-spacing: -.01em; }
 /* ---- Buttons, cut like the stripes */
 .buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
 .button { position: relative; isolation: isolate; display: inline-block; padding: .85rem 2.25rem; color: #fff; font-size: 1.25rem; font-weight: 700; text-decoration: none; }
-.button::before { content: ""; position: absolute; z-index: -1; inset: 0; transform: skewX(-20deg); background: #d00500; }
+.button { transition: transform .16s var(--out); }
+.button:active { transform: scale(.97); }
+.button::before { content: ""; position: absolute; z-index: -1; inset: 0; transform: skewX(-20deg); background: #d00500; transition: background-color .2s ease; }
 .button:hover { color: #fff; }
 .button:hover::before { background: #ab0400; }
 .version { font-size: 1rem; color: var(--soft); }
@@ -72,7 +81,7 @@ h2 { font-size: clamp(1.875rem, 3.8vw, 3.5rem); letter-spacing: -.01em; }
 /* The stripes of the mark: thin, middle, wide */
 .line { position: absolute; z-index: 2; top: 0; bottom: 0; left: var(--x); width: 34px; margin-left: -17px; transform: skewX(-20deg); pointer-events: none; background: linear-gradient(90deg, var(--red-3) 0 4px, transparent 4px 7px, var(--red-2) 7px 14px, transparent 14px 17px, var(--red) 17px); }
 .handle { position: absolute; z-index: 4; top: 26%; left: calc(var(--x) + .24 * .364 * var(--h)); width: 4rem; height: 3.25rem; margin: -1.625rem 0 0 -2rem; display: grid; place-items: center; transform: skewX(-20deg); background: #fff; cursor: ew-resize; touch-action: none; }
-.handle svg { width: 1.9rem; fill: var(--red); transform: skewX(20deg); }
+.handle svg { width: 1.9rem; fill: var(--red); transform: skewX(20deg); transition: transform .2s var(--out); }
 .side { position: absolute; z-index: 3; top: 26%; transform: translateY(-50%); pointer-events: none; white-space: nowrap; font-size: 1.25rem; font-weight: 700; text-shadow: 0 0 .5em var(--night), 0 0 .15em var(--night); }
 .side span { font-weight: 400; }
 .side.left { right: calc(100% - var(--x) - .24 * .364 * var(--h) + 2.9rem); }
@@ -81,9 +90,18 @@ h2 { font-size: clamp(1.875rem, 3.8vw, 3.5rem); letter-spacing: -.01em; }
 .gears button { pointer-events: auto; }
 .gears .note { flex: 0 1 23rem; margin-left: auto; color: #c9c5c8; }
 .gears button { position: relative; isolation: isolate; min-width: 4rem; padding: .55rem 1.1rem; border: 0; background: none; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
-.gears button::before { content: ""; position: absolute; z-index: -1; inset: 0; transform: skewX(-20deg); background: #3a3639; }
+.gears button { transition: transform .16s var(--out); }
+.gears button:active { transform: scale(.96); }
+.gears button::before { content: ""; position: absolute; z-index: -1; inset: 0; transform: skewX(-20deg); background: #3a3639; transition: background-color .2s ease; }
+.box { position: relative; isolation: isolate; display: flex; gap: .3rem; }
+/* With the script one red plate shifts from gear to gear */
+.plate { position: absolute; z-index: -1; left: 0; top: 0; bottom: 0; width: var(--wide); transform: translateX(var(--at)) skewX(-20deg); background: #d00500; transition: transform .28s var(--out), width .28s var(--out); }
+.sliding button { isolation: auto; }
+.sliding button:active { transform: none; }
+.sliding button::before { z-index: -2; }
 .gears button:hover::before { background: #575155; }
 .gears button[aria-pressed="true"]::before { background: #d00500; }
+.sliding button[aria-pressed="true"]::before { background: #3a3639; }
 .gears .hold { min-width: 6rem; margin-left: 1rem; }
 
 /* ---- Sections */
@@ -128,8 +146,8 @@ caption { padding-bottom: .75rem; text-align: left; color: var(--soft); }
 .questions details { max-width: 52rem; border-bottom: 1px solid var(--rule); }
 .questions summary { display: flex; justify-content: space-between; gap: 1.5rem; padding: 1rem 0; font-size: 1.25rem; font-weight: 600; cursor: pointer; list-style: none; }
 .questions summary::-webkit-details-marker { display: none; }
-.questions summary::after { content: "+"; color: var(--red-ink); font-size: 1.5rem; line-height: 1.2; }
-.questions details[open] summary::after { content: "\2212"; }
+.questions summary::after { content: "+"; color: var(--red-ink); font-size: 1.75rem; line-height: 1; transition: transform .25s var(--out); }
+.questions details[open] summary::after { transform: rotate(45deg); }
 .questions summary:hover { color: var(--red-ink); }
 .questions details p { max-width: 46rem; padding-bottom: 1.35rem; color: var(--soft); }
 .questions > p { max-width: 46rem; margin-top: 1.75rem; color: var(--soft); }
@@ -139,9 +157,12 @@ caption { padding-bottom: .75rem; text-align: left; color: var(--soft); }
 .doc h1 { font-size: clamp(2.25rem, 5vw, 4.5rem); letter-spacing: -.015em; }
 .columns { padding-bottom: clamp(4rem, 8vw, 7rem); display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 5rem); }
 .contents { position: sticky; top: calc(var(--bar) + 1.5rem); align-self: start; max-height: calc(100vh - var(--bar) - 3rem); overflow-y: auto; }
-.contents ul { list-style: none; display: grid; gap: .6rem; }
+.contents ul { position: relative; list-style: none; display: grid; gap: .6rem; }
 .contents a { text-decoration: none; }
 .contents a:hover { text-decoration: underline; }
+.contents a[aria-current] { color: var(--red-ink); font-weight: 600; }
+.contents.marked ul { padding-left: 1.1rem; }
+.contents .mark { position: absolute; left: 0; top: 0; width: 5px; height: var(--tall, 0); background: var(--red); transform: translateY(var(--at, 0)); transition: transform .3s var(--out), height .3s var(--out); }
 .text { display: grid; gap: 1.1rem; align-content: start; }
 .text h2 { font-size: clamp(1.625rem, 2.6vw, 2.25rem); }
 .guide h2 { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 3px solid var(--ink); }
@@ -155,6 +176,10 @@ caption { padding-bottom: .75rem; text-align: left; color: var(--soft); }
 .guide code { overflow-wrap: anywhere; }
 .guide pre { padding: 1rem 1.25rem; background: var(--sheet); border-left: 6px solid var(--red); overflow-x: auto; }
 .guide pre code { font: 400 1rem/1.5 Consolas, ui-monospace, monospace; }
+
+/* The stripe that draws a heading */
+.flagged { position: relative; }
+.flag { position: absolute; top: 0; bottom: 0; left: 0; width: 16px; background: var(--red); pointer-events: none; }
 
 .foot { padding-block: clamp(2.5rem, 5vw, 4rem); background: var(--night); color: #fff; }
 .foot .wide { display: grid; gap: 1.25rem; }
@@ -200,4 +225,49 @@ caption { padding-bottom: .75rem; text-align: left; color: var(--soft); }
   .cards th, .cards td { padding: 0; }
   .cards td:last-child { grid-column: 1 / -1; }
 }
-@media (prefers-reduced-motion: reduce) { html:focus-within { scroll-behavior: auto; } }
+
+/* ---- Motion. Nothing here hides a text: without support or script the page stands still.
+   From page to page the three stripes of the mark race over the screen and leave the new page
+   behind them. The stripes are the ground of the transition, seen between the two pictures. */
+:root { --lean: 36.4vh; --gate: 15rem; }
+.bar { view-transition-name: bar; }
+::view-transition {
+  background: linear-gradient(110deg, transparent calc(.94 * var(--lean)), var(--red-3) 0 calc(.94 * var(--lean) + 1.5rem), var(--night) 0 calc(.94 * var(--lean) + 2.5rem), var(--red-2) 0 calc(.94 * var(--lean) + 5.25rem), var(--night) 0 calc(.94 * var(--lean) + 6.25rem), var(--red) 0) 100vw 0 / calc(var(--lean) + var(--gate) + 1rem) 100% no-repeat var(--night);
+  animation: stripes .65s var(--drive) both;
+  pointer-events: none;
+}
+::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; animation: .65s var(--drive) both; }
+::view-transition-old(root) { animation-name: page-leaves; }
+::view-transition-new(root) { animation-name: page-arrives; }
+::view-transition-group(here) { animation-duration: .65s; animation-timing-function: var(--drive); }
+@keyframes stripes { from { background-position-x: calc(-1 * var(--lean) - var(--gate)); } to { background-position-x: 100vw; } }
+@keyframes page-leaves {
+  from { clip-path: polygon(0 0, 200vw 0, 200vw 100%, calc(-1 * var(--lean)) 100%); }
+  to { clip-path: polygon(calc(100vw + var(--gate) + var(--lean)) 0, 300vw 0, 300vw 100%, calc(100vw + var(--gate)) 100%); }
+}
+@keyframes page-arrives {
+  from { clip-path: polygon(-100vw 0, calc(-1 * var(--gate)) 0, calc(-1 * var(--gate) - var(--lean)) 100%, -100vw 100%); }
+  to { clip-path: polygon(-100vw 0, calc(100vw + var(--lean)) 0, 100vw 100%, -100vw 100%); }
+}
+@keyframes moves-in { from { --x: -14%; } }
+@keyframes pulls-in { from { opacity: 0; transform: translateX(-3.5rem) skewX(-8deg); } }
+@keyframes read { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero { animation: moves-in 1.5s cubic-bezier(.5, 0, .2, 1) .1s backwards; }
+  .hero h1, .hero .words > p { animation: pulls-in .8s var(--out) .1s backwards; }
+  .hero .words > :nth-child(2) { animation-delay: .19s; }
+  .hero .words > :nth-child(3) { animation-delay: .28s; }
+  @supports (animation-timeline: scroll()) { .read { animation: read linear both; animation-timeline: scroll(root); } }
+  @supports (interpolate-size: allow-keywords) {
+    :root { interpolate-size: allow-keywords; }
+    details::details-content { height: 0; overflow: clip; opacity: 0; transition: height .3s var(--out), opacity .2s ease, content-visibility .3s allow-discrete; }
+    details[open]::details-content { height: auto; opacity: 1; }
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .handle:hover svg { transform: skewX(20deg) scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within { scroll-behavior: auto; }
+  *, ::before, ::after { transition-duration: .01s !important; }
+}
