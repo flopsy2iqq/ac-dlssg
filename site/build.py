@@ -225,7 +225,9 @@ def frame(lang, page, title, description, body, data, extra=""):
 <meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="{root}logo/ac-dlssg-mark.svg">
-<link rel="icon" type="image/png" href="{root}logo/ac-dlssg-mark-512.png">
+<link rel="icon" type="image/png" sizes="96x96" href="{root}logo/icon-96.png">
+<link rel="icon" sizes="16x16 32x32 48x48" href="{root}favicon.ico">
+<link rel="apple-touch-icon" href="{root}logo/icon-180.png">
 <style>@media (prefers-reduced-motion: no-preference) {{ @view-transition {{ navigation: auto; }} }}</style>
 <link rel="stylesheet" href="{root}site.css?v={style}">
 <script src="{root}site.js?v={script}" defer></script>
