@@ -58,6 +58,13 @@ h2 { font-size: clamp(1.875rem, 3.8vw, 3.5rem); letter-spacing: -.01em; }
 .bar nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-right: auto; }
 .bar .get { font-weight: 700; }
 
+.support { display: inline-flex; align-items: center; gap: .45rem; }
+.bar .support { position: relative; isolation: isolate; padding: .35rem 1.1rem; }
+.bar .support::before { content: ""; position: absolute; z-index: -1; inset: 0; transform: skewX(-20deg); border: 2px solid var(--red); transition: background-color .2s ease; }
+.bar .support:not([aria-current]):hover { text-decoration: none; }
+.bar .support:hover::before { background: #5a0500; }
+.support svg { fill: #ff3b30; }
+.support .heart { transform-origin: 12px 13px; }
 /* ---- Buttons, cut like the stripes */
 .buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
 .button { position: relative; isolation: isolate; display: inline-block; padding: .85rem 2.25rem; color: #fff; font-size: 1.25rem; font-weight: 700; text-decoration: none; }
@@ -181,7 +188,29 @@ caption { padding-bottom: .75rem; text-align: left; color: var(--soft); }
 .flagged { position: relative; }
 .flag { position: absolute; top: 0; bottom: 0; left: 0; width: 16px; background: var(--red); pointer-events: none; }
 
-.foot { padding-block: clamp(2.5rem, 5vw, 4rem); background: var(--night); color: #fff; }
+/* ---- Thanks: a red band at the end of every page */
+.thanks { padding-block: clamp(3rem, 6vw, 5rem); background: #d00500; color: #fff; }
+.thanks .wide { display: grid; gap: 1.25rem; }
+.thanks h2 { font-size: clamp(2.25rem, 5vw, 4.25rem); line-height: 1; }
+.thanks .flag { background: #fff; }
+.foot .thanks p { max-width: 44rem; color: #fff; font-size: clamp(1.125rem, 1.5vw, 1.3125rem); }
+.foot .thanks .buttons { max-width: none; margin-top: .75rem; padding-left: .7rem; gap: 1rem 1.25rem; }
+.whole { white-space: nowrap; }
+.give { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: .9rem; padding: 1.05rem 2.4rem 1.05rem 2rem; color: var(--ink); font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 700; text-decoration: none; transition: transform .16s var(--out); }
+.give::before { content: ""; position: absolute; z-index: -1; inset: 0; transform: skewX(-20deg); background: #fff; transition: background-color .2s ease; }
+.foot .give:hover { color: var(--ink); }
+.give:hover::before { background: #ffdedb; }
+.give:active { transform: scale(.97); }
+.give svg { flex: none; width: 2.25rem; height: 2.25rem; fill: var(--red); }
+.give .heart { fill: #fff; transform-origin: 9.5px 12px; }
+@media (min-width: 60rem) {
+  .thanks .wide { grid-template-columns: 1fr auto; column-gap: 4rem; align-items: center; }
+  .thanks h2 { align-self: end; }
+  .foot .thanks p:not(.buttons) { align-self: start; }
+  .foot .thanks .buttons { grid-area: 1 / 2 / span 2; flex-direction: column; align-items: stretch; margin: 0; }
+}
+.foot { padding-bottom: clamp(2.5rem, 5vw, 4rem); background: var(--night); color: #fff; }
+.foot > .wide { padding-top: clamp(2.5rem, 5vw, 4rem); }
 .foot .wide { display: grid; gap: 1.25rem; }
 .foot ul { list-style: none; display: flex; flex-wrap: wrap; gap: .75rem 2rem; font-size: 1.1875rem; }
 .foot a:hover { color: #fff; text-decoration-thickness: 4px; }
@@ -193,11 +222,15 @@ caption { padding-bottom: .75rem; text-align: left; color: var(--soft); }
   .contents ul { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
 }
 @media (max-width: 46rem) {
+  .give { gap: .7rem; padding: .85rem 1.5rem .85rem 1.2rem; font-size: 1.125rem; }
+  .give svg { width: 1.75rem; height: 1.75rem; }
+  .bar .support { padding-inline: .4rem; }
+  .support span { position: absolute; clip-path: inset(50%); }  /* the heart alone */
   :root { --bar: 0rem; }
   .bar { position: static; flex-wrap: wrap; gap: 0 1rem; padding-block: .6rem; font-size: 1.0625rem; }
   .brand { font-size: 1.25rem; }
   .bar nav { order: 3; flex-basis: 100%; gap: 0 1.1rem; }
-  .language { margin-left: auto; }
+  .support { margin-left: auto; }
   /* The track on top, the words below it */
   .scene { --h: 21rem; height: auto; padding: calc(var(--h) + 1.25rem) var(--gap) 2rem; }
   .scene canvas, .line { bottom: auto; height: var(--h); }
@@ -226,6 +259,11 @@ caption { padding-bottom: .75rem; text-align: left; color: var(--soft); }
   .cards td:last-child { grid-column: 1 / -1; }
 }
 
+@media (max-width: 24rem) {
+  .bar { gap: 0 .5rem; font-size: 1rem; }
+  .bar nav { gap: 0 .8rem; }
+}
+
 /* ---- Motion. Nothing here hides a text: without support or script the page stands still.
    From page to page the three stripes of the mark race over the screen and leave the new page
    behind them. The stripes are the ground of the transition, seen between the two pictures. */
@@ -251,6 +289,7 @@ caption { padding-bottom: .75rem; text-align: left; color: var(--soft); }
 }
 @keyframes moves-in { from { --x: -14%; } }
 @keyframes pulls-in { from { opacity: 0; transform: translateX(-3.5rem) skewX(-8deg); } }
+@keyframes beat { 30% { transform: scale(1.35); } 60% { transform: scale(.95); } }
 @keyframes read { to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: no-preference) {
   .hero { animation: moves-in 1.5s cubic-bezier(.5, 0, .2, 1) .1s backwards; }
@@ -266,6 +305,7 @@ caption { padding-bottom: .75rem; text-align: left; color: var(--soft); }
 }
 @media (hover: hover) and (pointer: fine) {
   .handle:hover svg { transform: skewX(20deg) scale(1.15); }
+  .give:hover .heart, .support:hover .heart { animation: beat .5s var(--out); }
 }
 @media (prefers-reduced-motion: reduce) {
   html:focus-within { scroll-behavior: auto; }

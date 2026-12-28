@@ -35,7 +35,7 @@
       }
       first = false;
     }, { rootMargin: "0px 0px -6% 0px" });
-    all(".wide > h2, .facts > div, .results tbody tr, .cards tbody tr, .shots > li, .steps > li, .get-it .buttons, .questions details").forEach((what) => sight.observe(what));
+    all(".wide > h2, .give, .facts > div, .results tbody tr, .cards tbody tr, .shots > li, .steps > li, .get-it .buttons, .questions details").forEach((what) => sight.observe(what));
   }
 
   // ---- The list of contents shows where you are

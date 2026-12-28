@@ -190,6 +190,11 @@ def fill(text, lang, values):
 
 # ---- Whole pages
 
+KOFI = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M2 6h15v8.5a4.5 4.5 0 0 1-4.5 4.5h-6A4.5 4.5 0 0 1 2 14.5zM18.5 6.5h.5a4 4 0 0 1 0 8h-.7v-2.3h.7a1.7 1.7 0 0 0 0-3.4h-.5z"/><path class="heart" d="M9.5 15.2 6.3 12a2 2 0 0 1 3.2-2.3A2 2 0 0 1 12.7 12z"/></svg>'
+HEART = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="heart" d="M12 21 3.3 12.2a5.4 5.4 0 0 1 8.7-6.3 5.4 5.4 0 0 1 8.7 6.3z"/></svg>'
+PATREON = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M2 3h3.8v18H2z"/><circle cx="15" cy="9.8" r="6.8"/></svg>'
+
+
 def frame(lang, page, title, description, body, data, extra=""):
     root, other = root_of(lang, page), "ru" if lang == "en" else "en"
     url = lambda l: BASE + path_of(l, page)
@@ -239,11 +244,19 @@ def frame(lang, page, title, description, body, data, extra=""):
     <a href="{home if page != "home" else ""}#questions">[[Questions||Вопросы]]</a>
     <a href="{REPO}">GitHub</a>
   </nav>
+  <a class="support" href="#thanks">{HEART}<span>[[Support||Поддержать]]</span></a>
   <a class="language" href="{root + path_of(other, page) or "./"}" hreflang="{other}" lang="{other}">{"Русский" if other == "ru" else "English"}</a>
   <a class="get" href="{home if page != "home" else ""}#download">[[Download||Скачать]]</a>
 <i class="read" aria-hidden="true"></i></header>
 """, lang) + body + say(f"""
 <footer class="foot">
+  <section class="thanks" id="thanks">
+    <div class="wide">
+      <h2>[[Say thank you||Сказать спасибо]]</h2>
+      <p>[[ac-dlssg is free, and every feature stays free. If you like it, you can buy its author a coffee on <span class="whole">Ko-fi</span> or join on Patreon. It is optional, and money unlocks nothing extra.||ac-dlssg бесплатный, и все функции останутся бесплатными. Если мод вам по душе, можно угостить автора кофе на <span class="whole">Ko-fi</span> или подписаться на Patreon. Это по желанию: за деньги ничего дополнительно не открывается.]]</p>
+      <p class="buttons"><a class="give kofi" href="https://ko-fi.com/flopsy2iq">{KOFI}<span>[[Buy a coffee on Ko-fi||Угостить кофе на Ko-fi]]</span></a> <a class="give patreon" href="https://www.patreon.com/c/flopsy2iq">{PATREON}<span>[[Join on Patreon||Подписаться на Patreon]]</span></a></p>
+    </div>
+  </section>
   <div class="wide">
     <ul>
       <li><a href="{home}">ac-dlssg</a></li>
@@ -253,9 +266,8 @@ def frame(lang, page, title, description, body, data, extra=""):
       <li><a href="{REPO}">[[Source code||Исходный код]]</a></li>
       <li><a href="https://www.nexusmods.com/assettocorsa/mods/124">Nexus Mods</a></li>
       <li><a href="https://www.overtake.gg/downloads/ac-dlssg-dlss-frame-generation-for-assetto-corsa-csp.87821/">OverTake</a></li>
-      <li><a href="https://flopsy2iqq.github.io/sotf-complete/{"ru/" if lang == "ru" else ""}">[[For Sons Of The Forest: sotf-complete||Для Sons Of The Forest: sotf-complete]]</a></li>
+      <li><a href="https://flopsy2iqq.github.io/sotf-complete/{"ru/" if lang == "ru" else ""}">[[For Sons Of The Forest: SOTF Complete||Для Sons Of The Forest: SOTF Complete]]</a></li>
     </ul>
-    <p>[[ac-dlssg is free, and every feature stays free. If you want to say thank you: <a href="https://ko-fi.com/flopsy2iq">Ko-fi</a> or <a href="https://www.patreon.com/c/flopsy2iq">Patreon</a>. It is optional.||ac-dlssg бесплатный, и все функции останутся бесплатными. Если хочется сказать спасибо: <a href="https://ko-fi.com/flopsy2iq">Ko-fi</a> или <a href="https://www.patreon.com/c/flopsy2iq">Patreon</a>. Это по желанию.]]</p>
     <p>[[An unofficial project, not affiliated with or endorsed by Kunos Simulazioni, NVIDIA or the makers of Custom Shaders Patch. Assetto Corsa, NVIDIA, GeForce RTX and DLSS are trademarks of their owners. ac-dlssg contains no files of NVIDIA: the installer downloads them from NVIDIA's own release.||Неофициальный проект: он не связан с Kunos Simulazioni, NVIDIA и авторами Custom Shaders Patch и не одобрен ими. Assetto Corsa, NVIDIA, GeForce RTX и DLSS являются товарными знаками своих владельцев. В ac-dlssg нет файлов NVIDIA: установщик скачивает их из выпуска самой NVIDIA.]]</p>
   </div>
 </footer>
@@ -311,6 +323,7 @@ def build():
         out[path_of(lang, "home") + "index.html"] = frame(lang, "home", title, text, fill(read(SITE / "home.html"), lang, values), data)
 
         guide = read(DOCS / ("INSTALL.md" if lang == "en" else "INSTALL.ru.md")); guide = guide[guide.index("\n", guide.index("\n# ") + 1):]
+        guide = re.sub(r"\n## [^\n]+\n(?:(?!\n## ).)*ko-fi\.com.*", "\n", guide, flags=re.S)  # GitHub needs its own thanks, here every page ends with them
         intro, rest = guide.split("\n## ", 1)
         title = pair("How to install ac-dlssg: frame generation in Assetto Corsa||Как установить ac-dlssg: генерация кадров в Assetto Corsa", lang)
         text = pair("Install DLSS Frame Generation in Assetto Corsa step by step: CSP preview, DLSS on, MSAA off, install.bat. How to check it, update it and remove it.||"
