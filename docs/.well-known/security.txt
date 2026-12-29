@@ -1,0 +1,4 @@
+Contact: https://github.com/flopsy2iqq/ac-dlssg/security/advisories/new
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: en, ru
+Canonical: https://ac-dlssg.flopsy2iq.love/.well-known/security.txt

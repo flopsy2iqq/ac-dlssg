@@ -10,6 +10,7 @@ languages and %name% a value from here. Only the standard library is needed.
 """
 import argparse, hashlib, html, json, re, subprocess, sys
 import base64
+import datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, unquote, urljoin, urlsplit
@@ -311,6 +312,15 @@ def document(lang, heading, lead, text, here, extra=""):
 """, lang) + markdown(text, lang, here) + "\n</div>\n</div>\n</main>"
 
 
+# How to report a weakness (RFC 9116). Renew the date once a year: --check complains a month before.
+EXPIRES = "2027-12-01T00:00:00Z"
+SECURITY_TXT = f"""Contact: {REPO}/security/advisories/new
+Expires: {EXPIRES}
+Preferred-Languages: en, ru
+Canonical: {BASE}.well-known/security.txt
+"""
+
+
 def style_hashes(out):
     blocks = {b for name, text in out.items() if name.endswith(".html") for b in re.findall(r"<style>(.*?)</style>", text, re.S)}
     return sorted("'sha256-" + base64.b64encode(hashlib.sha256(b.encode()).digest()).decode() + "'" for b in blocks)
@@ -346,6 +356,7 @@ def build():
     out["site.css"], out["site.js"] = read(SITE / "site.css"), read(SITE / "site.js")
     out[f"{INDEXNOW}.txt"] = INDEXNOW
     out["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n"
+    out[".well-known/security.txt"] = SECURITY_TXT
     out["CNAME"] = BASE.split("/")[2] + "\n"  # GitHub Pages sends the old address on to this one
     for lang in LANGS:
         values = dict(release, repo=REPO, root=root_of(lang, "home"), install=link(lang, "home", "install"), help=link(lang, "home", "help"), results=results(lang), shots=shots(lang), buttons=buttons(release, lang))
@@ -424,13 +435,15 @@ class Page(HTMLParser):
 
 def look_over(out):
     wrong, pages = [], {name: Page(text) for name, text in out.items() if name.endswith(".html")}
-    # What the security headers would block
+    # What the security headers would block, and the date in security.txt
     for name, text in out.items():
         if name.endswith(".html"):
             if re.search(r"<[a-z][^>]*\son[a-z]+=", text): wrong.append(f"{name}: a script in an attribute")
             for attrs, body in re.findall(r"<script([^>]*)>(.*?)</script>", text, re.S):
                 if body.strip() and not re.search(r'type="(?:application/ld\+json|speculationrules)"', attrs): wrong.append(f"{name}: a script inside of the page")
             wrong += [f"{name}: loads {u}" for u in re.findall(r'<(?:script|img|source|video|audio|iframe|link rel="stylesheet")[^>]*\s(?:src|href)="(https?:[^"]+)"', text)]
+    left = (datetime.datetime.fromisoformat(EXPIRES.replace("Z", "+00:00")) - datetime.datetime.now(datetime.timezone.utc)).days
+    if not 30 < left <= 366: wrong.append(f"security.txt: {left} days until it expires, it must be between 30 and 366")
     address = lambda name: BASE + ("" if name == "404.html" else name[:-len("index.html")])
     by_address = {address(n): p for n, p in pages.items() if n != "404.html"}
     for name, page in pages.items():
