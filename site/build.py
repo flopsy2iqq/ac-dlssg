@@ -1,4 +1,4 @@
-"""Makes the site https://flopsy2iqq.github.io/ac-dlssg/ in docs/.
+"""Makes the site https://ac-dlssg.flopsy2iq.love/ in docs/.
 
 python site/build.py            writes the pages and looks them over
 python site/build.py --check    writes nothing; fails when a page is stale or a link leads nowhere
@@ -9,13 +9,14 @@ docs/INSTALL*.md and README*.md. In the templates [[English||Russian]] holds bot
 languages and %name% a value from here. Only the standard library is needed.
 """
 import argparse, hashlib, html, json, re, subprocess, sys
+import base64
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, unquote, urljoin, urlsplit
 
 SITE = Path(__file__).resolve().parent
 DOCS = SITE.parent / "docs"
-BASE = "https://flopsy2iqq.github.io/ac-dlssg/"
+BASE = "https://ac-dlssg.flopsy2iq.love/"
 REPO = "https://github.com/flopsy2iqq/ac-dlssg"
 INDEXNOW = "c41d9e02ab7f4e6d8a15f3b07926ce58"  # public by design: proves to Bing and Yandex that this site sent the addresses
 GOOGLE = "-Y0Z1K-ymSxxKch0ijh2fshT1QVQQoes07JbuahOA78"  # public by design: proves to Google Search Console whose site this is; keep it in the pages
@@ -268,7 +269,7 @@ def frame(lang, page, title, description, body, data, extra=""):
       <li><a href="{REPO}">[[Source code||Исходный код]]</a></li>
       <li><a href="https://www.nexusmods.com/assettocorsa/mods/124">Nexus Mods</a></li>
       <li><a href="https://www.overtake.gg/downloads/ac-dlssg-dlss-frame-generation-for-assetto-corsa-csp.87821/">OverTake</a></li>
-      <li><a href="https://flopsy2iqq.github.io/sotf-complete/{"ru/" if lang == "ru" else ""}">[[For Sons Of The Forest: SOTF Complete||Для Sons Of The Forest: SOTF Complete]]</a></li>
+      <li><a href="https://sotf-complete.flopsy2iq.love/{"ru/" if lang == "ru" else ""}">[[For Sons Of The Forest: SOTF Complete||Для Sons Of The Forest: SOTF Complete]]</a></li>
     </ul>
     <p>[[An unofficial project, not affiliated with or endorsed by Kunos Simulazioni, NVIDIA or the makers of Custom Shaders Patch. Assetto Corsa, NVIDIA, GeForce RTX and DLSS are trademarks of their owners. ac-dlssg contains no files of NVIDIA: the installer downloads them from NVIDIA's own release.||Неофициальный проект: он не связан с Kunos Simulazioni, NVIDIA и авторами Custom Shaders Patch и не одобрен ими. Assetto Corsa, NVIDIA, GeForce RTX и DLSS являются товарными знаками своих владельцев. В ac-dlssg нет файлов NVIDIA: установщик скачивает их из выпуска самой NVIDIA.]]</p>
   </div>
@@ -309,10 +310,42 @@ def document(lang, heading, lead, text, here, extra=""):
 """, lang) + markdown(text, lang, here) + "\n</div>\n</div>\n</main>"
 
 
+def style_hashes(out):
+    blocks = {b for name, text in out.items() if name.endswith(".html") for b in re.findall(r"<style>(.*?)</style>", text, re.S)}
+    return sorted("'sha256-" + base64.b64encode(hashlib.sha256(b.encode()).digest()).decode() + "'" for b in blocks)
+
+
+def headers(out):
+    """What Cloudflare sends with every answer, after the OWASP Secure Headers Project. The pages load
+    nothing from elsewhere; the one exception is the YouTube player, after a click."""
+    policy = "; ".join(("default-src 'none'", "script-src 'self' 'inline-speculation-rules'", "style-src 'self' 'unsafe-inline'",
+                        "style-src-elem 'self' " + " ".join(style_hashes(out)), "style-src-attr 'unsafe-inline'", "img-src 'self'", "media-src 'self'",
+                        "font-src 'self'", "connect-src 'self'", "manifest-src 'self'", "frame-src https://www.youtube-nocookie.com", "object-src 'none'",
+                        "base-uri 'self'", "form-action 'none'", "frame-ancestors 'none'", "upgrade-insecure-requests"))
+    return f"""/*
+  Content-Security-Policy: {policy}
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  ! Access-Control-Allow-Origin
+
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+"""
+
+
 def build():
     release, out = json.loads(read(SITE / "release.json")), {}
     out["site.css"], out["site.js"] = read(SITE / "site.css"), read(SITE / "site.js")
     out[f"{INDEXNOW}.txt"] = INDEXNOW
+    out["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n"
+    out["CNAME"] = BASE.split("/")[2] + "\n"  # GitHub Pages sends the old address on to this one
     for lang in LANGS:
         values = dict(release, repo=REPO, root=root_of(lang, "home"), install=link(lang, "home", "install"), help=link(lang, "home", "help"), results=results(lang), shots=shots(lang), buttons=buttons(release, lang))
         asked = questions(lang)
@@ -345,7 +378,7 @@ def build():
                  '<p class="lead">The address may be old. Go to <a href="./">the first page</a>, <a href="install/">how to install</a> or <a href="help/">help</a>.</p>'
                  '<p class="lead" lang="ru">Такой страницы нет. Вот <a href="ru/">главная</a>, <a href="ru/install/">установка</a> и <a href="ru/help/">справка</a>.</p></header></main>', [])
     lost = re.sub(r'<link rel="(?:canonical|alternate)"[^>]*>\n|<meta property="og:[^>]*>\n|<script type="application/ld\+json">.*?</script>\n', "", lost, flags=re.S)
-    out["404.html"] = lost.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/ac-dlssg/">\n<meta name="robots" content="noindex">').replace('href="#', 'href="./#')
+    out["404.html"] = lost.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">\n<meta name="robots" content="noindex">').replace('href="#', 'href="./#')
     urls = []
     for page in PAGES:
         for lang in LANGS:
@@ -354,6 +387,7 @@ def build():
             urls.append(f"  <url>\n    <loc>{BASE + path_of(lang, page)}</loc>\n    <lastmod>{release['updated']}</lastmod>{alternates}{images}\n  </url>")
     out["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" '
                           'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(urls) + "\n</urlset>\n")
+    out["_headers"] = headers(out)
     return out
 
 
@@ -389,6 +423,13 @@ class Page(HTMLParser):
 
 def look_over(out):
     wrong, pages = [], {name: Page(text) for name, text in out.items() if name.endswith(".html")}
+    # What the security headers would block
+    for name, text in out.items():
+        if name.endswith(".html"):
+            if re.search(r"<[a-z][^>]*\son[a-z]+=", text): wrong.append(f"{name}: a script in an attribute")
+            for attrs, body in re.findall(r"<script([^>]*)>(.*?)</script>", text, re.S):
+                if body.strip() and not re.search(r'type="(?:application/ld\+json|speculationrules)"', attrs): wrong.append(f"{name}: a script inside of the page")
+            wrong += [f"{name}: loads {u}" for u in re.findall(r'<(?:script|img|source|video|audio|iframe|link rel="stylesheet")[^>]*\s(?:src|href)="(https?:[^"]+)"', text)]
     address = lambda name: BASE + ("" if name == "404.html" else name[:-len("index.html")])
     by_address = {address(n): p for n, p in pages.items() if n != "404.html"}
     for name, page in pages.items():

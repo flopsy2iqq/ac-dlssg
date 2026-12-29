@@ -1,6 +1,11 @@
 // The site of ac-dlssg. Copied to docs/ by build.py; change it here.
 (function () {
   "use strict";
+  // The site has moved. GitHub still serves the old address, for the links that are out there.
+  if (location.hostname === "flopsy2iqq.github.io") {
+    location.replace("https://ac-dlssg.flopsy2iq.love/" + location.pathname.replace(/^\/ac-dlssg\/?/, "") + location.search + location.hash);
+    return;
+  }
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const all = (what, where) => [...(where || document).querySelectorAll(what)];
 
