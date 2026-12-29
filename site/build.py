@@ -19,7 +19,7 @@ DOCS = SITE.parent / "docs"
 BASE = "https://ac-dlssg.flopsy2iq.love/"
 REPO = "https://github.com/flopsy2iqq/ac-dlssg"
 INDEXNOW = "c41d9e02ab7f4e6d8a15f3b07926ce58"  # public by design: proves to Bing and Yandex that this site sent the addresses
-GOOGLE = "-Y0Z1K-ymSxxKch0ijh2fshT1QVQQoes07JbuahOA78"  # public by design: proves to Google Search Console whose site this is; keep it in the pages
+GOOGLE = ("-Y0Z1K-ymSxxKch0ijh2fshT1QVQQoes07JbuahOA78", "ViQ1H-WSIK0haH0ESqHG1y7Hru5xGmKEc_AY5QVhbGY")  # public by design: proves to Google Search Console whose site this is; keep it in the pages
 PAGES = {"home": "", "install": "install/", "help": "help/"}
 LANGS = ("en", "ru")
 
@@ -204,6 +204,7 @@ def frame(lang, page, title, description, body, data, extra=""):
     alternates = "\n".join(f'<link rel="alternate" hreflang="{h}" href="{url(l)}">' for h, l in (("en", "en"), ("ru", "ru"), ("x-default", "en")))
     current = lambda p: ' aria-current="page"' if p == page else ""
     here = lambda p: '<i class="here"></i>' if p == page else ""
+    google = "\n".join(f'<meta name="google-site-verification" content="{g}">' for g in GOOGLE)
     return say(f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -211,7 +212,7 @@ def frame(lang, page, title, description, body, data, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
-<meta name="google-site-verification" content="{GOOGLE}">
+{google}
 <link rel="canonical" href="{url(lang)}">
 {alternates}
 <meta name="theme-color" content="#0b0a0c">
